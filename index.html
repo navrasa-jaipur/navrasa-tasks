@@ -791,7 +791,7 @@ VIEWS.day = function () {
       .concat(due.filter(function (t) { return t.status !== 'QC pending'; }).map(function (t) { return { kind: 't', t: cut, k: t, late: t.current_due < APP.today }; }))
       .sort(function (x, y) { return x.t < y.t ? -1 : x.t > y.t ? 1 : 0; });
     var pending = items.filter(function (i) { return i.kind === 't' || !isDone(i.c) && ['Not done', 'False tick', 'NA'].indexOf(i.c.status) < 0; });
-    var next = pending[0];
+    var next = pending.filter(function (i) { return i.kind === 't' || !i.c.byitself; })[0] || pending[0];
     var h = '<div id="inst"></div>' + '<div class="hello" style="display:flex;gap:14px;align-items:center"><span onclick="photoSheet(APP.me.id, APP.me.name)" style="cursor:pointer">' + avatar(APP.me.name, false, 64) + '</span><div><span class="muted">' + e(fmtDate(APP.today)) + (APP.working ? '' : ' · holiday or weekly off') + '</span><h1>Namaste ' + e(APP.me.name) + '</h1><span class="muted">' + e(APP.me.role || '') + (APP.me.department ? ' · ' + e(APP.me.department) : '') + '</span></div></div>';
     // three tiles
     var pctDone = totN ? Math.round(doneN * 100 / totN) : 0;
@@ -804,7 +804,7 @@ VIEWS.day = function () {
     if (next) {
       var nl = next.kind === 'c' ? next.c.task : next.k.task, nt = next.late ? 'Late — from ' + fmtDate(next.kind === 'c' ? next.c.due_date : next.k.current_due) : (next.t <= now ? 'Overdue since ' + hm12(next.t) : 'Due by ' + hm12(next.t));
       h += '<section class="next' + (next.late || next.t <= now ? ' late' : '') + '"><span class="tl">Do this next</span><b>' + e(nl) + '</b><div class="row" style="justify-content:space-between"><span>' + e(nt) + '</span>' +
-        (next.kind === 'c' ? '<button class="btn small light" onclick="openTick(' + next.c.id + ')">Tick with proof</button>' : '<button class="btn small light" onclick="openTask(' + next.k.id + ')">Open task</button>') + '</div></section>';
+        (next.kind === 'c' && next.c.byitself ? '<span>' + e(next.c.prog || '') + ' so far</span>' : next.kind === 'c' ? '<button class="btn small light" onclick="openTick(' + next.c.id + ')">Tick with proof</button>' : '<button class="btn small light" onclick="openTask(' + next.k.id + ')">Open task</button>') + '</div></section>';
       if (next.kind === 't') APP.tasks[next.k.id] = next.k;
     } else if (d.checks.length || due.length) h += '<section class="next done"><span class="tl">All done for today</span><b>Everything on your list is ticked. Shabash.</b></section>';
     // timeline
@@ -816,8 +816,8 @@ VIEWS.day = function () {
         var c = i.c, na = c.status === 'NA', dn = isDone(c) || na, miss = ['Not done', 'False tick'].indexOf(c.status) > -1;
         cls = dn ? 'ok' : miss ? 'bad' : (i.late || i.t <= now) ? 'warn' : '';
         st = na ? '<span class="chip">Nothing to do</span>' : dn ? '<span class="chip ' + (c.status === 'Done' ? 'c-green' : 'c-gold') + '">' + e(c.status) + '</span>' : miss ? '<span class="chip c-red">' + e(c.status) + '</span>' : '';
-        act = dn || miss ? '' : '<button class="btn sec small" onclick="openTick(' + c.id + ')">Tick</button>';
-        tl += '<div class="ev ' + cls + '"><span class="when">' + (i.late ? 'Late' : hm12(i.t)) + '</span><span class="dot"></span><div class="what"><span>' + e(c.task) + '</span><span class="muted">' + (na ? e(c.note) : 'Checklist · ' + e(c.frequency) + (c.feed && c.feed.length ? ' · <b>' + c.feed.length + (c.feed.length === 1 ? ' purchase' : ' purchases') + ' in Gati</b>' : '')) + '</span></div>' + st + act + '</div>';
+        act = dn || miss ? '' : c.byitself ? '<span class="chip c-gold">Automatic</span>' : '<button class="btn sec small" onclick="openTick(' + c.id + ')">Tick</button>';
+        tl += '<div class="ev ' + cls + '"><span class="when">' + (i.late ? 'Late' : hm12(i.t)) + '</span><span class="dot"></span><div class="what"><span>' + e(c.task) + '</span><span class="muted">' + (c.byitself && !dn && !miss ? e(c.prog || '') + ' so far. Closes by itself.' : c.auto && c.note ? e(c.note) : na ? e(c.note) : 'Checklist · ' + e(c.frequency) + (c.feed && c.feed.length ? ' · <b>' + c.feed.length + (c.feed.length === 1 ? ' purchase' : ' purchases') + ' in Gati</b>' : '')) + '</span></div>' + st + act + '</div>';
       } else {
         var k = i.k; APP.tasks[k.id] = k;
         cls = 'task-ev ' + ((i.late || i.t <= now) ? 'warn' : '');
@@ -1231,7 +1231,7 @@ VIEWS.setup = function () {
       '<div class="row"><select id="sdep" style="width:auto" onchange="APP.setupDept=this.value||null;go(\'setup\')"><option value="">All departments</option>' + Object.keys(depts).sort().map(function (d) { return '<option' + (d === APP.setupDept ? ' selected' : '') + '>' + e(d) + '</option>'; }).join('') + '</select>' +
       '<button class="btn small" onclick="editCl()">Add item</button></div></div>';
     h += '<div class="tbl cards"><table><thead><tr><th>On</th><th>Item</th><th>Owner</th><th>How often</th><th>Due</th><th></th></tr></thead><tbody>' + rows.map(function (r) {
-      return '<tr><td data-l="Status">' + (r.active ? '<span class="chip c-green">On</span>' : '<span class="chip">Off</span>') + '</td><td class="t">' + e(r.task) + '<br><span class="muted">' + e(r.role || '') + ' · proof: ' + e(r.proof_type || '') + '</span></td><td data-l="Owner">' + (r.owner ? e(r.owner) : '<span class="muted">No owner</span>') + '</td>' +
+      return '<tr><td data-l="Status">' + (r.active ? '<span class="chip c-green">On</span>' : '<span class="chip">Off</span>') + '</td><td class="t">' + e(r.task) + '<br><span class="muted">' + e(r.role || '') + ' · ' + (r.auto_rule ? 'closes by itself' : 'proof: ' + e(r.proof_type || '')) + '</span></td><td data-l="Owner">' + (r.owner ? e(r.owner) : '<span class="muted">No owner</span>') + '</td>' +
         '<td data-l="How often">' + e(r.frequency) + '</td><td class="num" data-l="Due">' + e((r.due_day ? r.due_day + (r.months ? ' (months ' + r.months + ')' : '') + ', ' : '') + String(r.due_time).slice(0, 5)) + '</td><td><button class="btn sec small" onclick="editCl(' + r.id + ')">Edit</button></td></tr>';
     }).join('') + '</tbody></table></div>';
     $('view').innerHTML = h;
