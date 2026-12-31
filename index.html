@@ -533,7 +533,7 @@ function taskCard(t, extra) {
 
 // ---------- navigation (sidebar on iPad/desktop, bottom bar on phone) ----------
 var VIEWS = {};
-function canPeople() { return APP.me.access === 'Admin' || APP.me.access === 'EA' || APP.me.department === 'HR'; }
+function canPeople() { return APP.me.access === 'Admin' || APP.me.access === 'EA'; }
 function canCreate() { var a = APP.me.access; return a === 'Admin' || a === 'EA' || a === 'HOD' || APP.isTeamLead; }
 function isBig() { var a = APP.me.access; return a === 'Admin' || a === 'EA' || a === 'PC'; }
 var SVG = {
@@ -824,7 +824,9 @@ VIEWS.day = function () {
       }
     });
     if (!nowPut && items.length) tl += '<div class="now"><span>Now ' + hm12(now) + '</span></div>';
-    h += '<section class="card"><h2>Today</h2>' + (items.length ? '<div class="timeline">' + tl + '</div>' : '<p class="empty">Nothing for today. New tasks and checklist items appear here and in your calendar.</p>') + '</section>';
+    h += '<section class="card"><h2>Today</h2>' + (items.length ? '<div class="timeline">' + tl + '</div>' : '<p class="empty">' + (!APP.working ? 'Today is a holiday, so there is no checklist.' : d.hasList ? 'Nothing for today.' : d.noDept ? 'HR is still filling your department. Your checklist starts after that.' : 'Your job has no daily checklist. Tasks given to you will appear here.') + '</p>') + '</section>';
+    var nx = d.next && d.next.items;
+    if (nx && (!totN || !pending.length)) h += sec('Next working day', fmtDate(d.next.date), nx.map(function (x) { return '<div class="li"><span class="g">' + e(x.task) + '<small>' + e(x.frequency) + ' checklist</small></span><b class="num">' + hm12(x.time) + '</b></div>'; }).join(''));
     var qc = open.filter(function (t) { return t.status === 'QC pending'; });
     if (qc.length) h += '<section class="list"><h2>Waiting for quality check</h2>' + qc.map(function (t) { return taskCard(t); }).join('') + '</section>';
     if (later.filter(function (t) { return t.status !== 'QC pending'; }).length) h += '<section class="list"><h2>Coming up</h2>' + later.filter(function (t) { return t.status !== 'QC pending'; }).map(function (t) { return taskCard(t); }).join('') + '</section>';
@@ -1104,7 +1106,7 @@ function weekName(w) { var f = function (d) { return new Date(d + 'T00:00:00').t
 // ---------- overview for Admin, EA and PC ----------
 VIEWS.over = function () {
   return call('api_overview').then(function (d) {
-    var w = d.waiting, wait = w.qc + w.dates + w.blocks + w.redFlags, dep = d.depts || [], st = d.stages || [], ns = d.notSigned || [], noLogin = ns.filter(function (x) { return !x.login; }).length;
+    var w = d.waiting, wait = w.qc + w.dates + w.blocks + w.redFlags, dep = d.depts || [], st = d.stages || [], ns = d.notSigned || [], su = d.setup || [], er = d.emptyRoles || [];
     var kpi = function (k, b, s2, cls, js) { return '<button class="kpi ' + (cls || '') + '" onclick="' + js + '"><span class="k">' + k + '</span><b>' + b + '</b><span class="s">' + s2 + '</span></button>'; };
     var ago = d.gatiAt ? Math.round((Date.now() - new Date(d.gatiAt)) / 60000) : null, sick = ago === null || ago > 90 || d.syncFail > 0;
     var h = '<div class="ph"><p class="muted">' + e(fmtDate(d.today)) + (d.working ? '' : ', holiday') + '. ' + (sick ? '<b style="color:var(--red)">Gati data is ' + (ago === null ? 'missing' : ago > 90 ? 'old: ' + Math.round(ago / 60) + ' hours' : 'fresh, but a background job failed') + '.</b>' : 'Gati data from ' + ago + ' minutes ago.') + '</p></div>';
@@ -1115,11 +1117,14 @@ VIEWS.over = function () {
     h += sec('Departments', d.signed + ' of ' + d.people + ' people have signed in', '<div class="tbl cards"><table><thead><tr><th>Department</th><th class="n">People</th><th class="n">Signed in</th><th class="n">Open tasks</th><th class="n">Late</th><th class="n">Checklist today</th><th>Score this week</th></tr></thead><tbody>' + dep.map(function (r) {
       return '<tr onclick="APP.scope=\'all\';APP.fDept=\'' + q1(r.dept) + '\';go(\'tasks\')"><td class="t"><b>' + e(r.dept) + '</b></td><td class="n" data-l="People">' + r.people + '</td><td class="n" data-l="Signed in">' + n0(r.signed) + '</td><td class="n" data-l="Open tasks">' + n0(r.open) + '</td><td class="n" data-l="Late">' + (+r.late ? '<b style="color:var(--red)">' + r.late + '</b>' : n0(0)) + '</td><td class="n" data-l="Checklist today">' + (+r.total ? r.done + ' / ' + r.total : '<span class="zero">–</span>') + '</td><td data-l="Score this week">' + (r.score === null ? '<span class="zero">Not scored yet</span>' : scoreBar(+r.score)) + '</td></tr>';
     }).join('') + '</tbody></table></div>');
-    h += '<div class="two">' + sec('Production in Gati', 'Bags past the usual days', st.length ? '<div class="tbl cards"><table><thead><tr><th>Stage</th><th class="n">Bags</th><th class="n">Past limit</th><th class="n">Over 30 days</th></tr></thead><tbody>' + st.map(function (r) {
+    h += '<div class="two"><div style="display:grid;gap:18px;min-width:0;align-content:start">' + sec('Production in Gati', 'Bags past the usual days', st.length ? '<div class="tbl cards"><table><thead><tr><th>Stage</th><th class="n">Bags</th><th class="n">Past limit</th><th class="n">Over 30 days</th></tr></thead><tbody>' + st.map(function (r) {
       return '<tr><td class="t"><b>' + e(r.label) + '</b><br><span class="muted">' + e(r.owner || 'No owner') + ', limit ' + r.lim + ' days</span></td><td class="n" data-l="Bags">' + n0(r.bags) + '</td><td class="n" data-l="Past limit">' + (+r.past ? '<b style="color:var(--red)">' + r.past + '</b>' : n0(0)) + '</td><td class="n" data-l="Over 30 days">' + n0(r.stuck) + '</td></tr>';
     }).join('') + '</tbody></table></div>' : none('No bags.')) +
+      sec('Still to set up', su.length ? su.length + ' people' : '', su.length ? [['login', 'have no login', 'HR gives a PIN in HRMS, Set-up, Employee PINs.'], ['department', 'have no department', 'HR fills it in HRMS. The checklist starts by itself once they also have a login.'], ['manager', 'have no manager', 'HR fills it in HRMS.'], ['checklist', 'have no checklist for their job', 'Give them a job on the Roles page.']].map(function (m) { var n = su.filter(function (x) { return x.miss.indexOf(m[0]) > -1; }).length; return n ? '<div class="li"><span class="g"><b>' + n + ' ' + (n === 1 ? m[1].replace('have', 'has') : m[1]) + '.</b><small>' + m[2] + '</small></span></div>' : ''; }).join('') +
+        '<details><summary class="li" style="cursor:pointer;list-style-position:inside;display:list-item">See the names</summary>' + su.map(function (x) { return '<div class="li"><span class="g">' + e(x.name) + '<small>' + e([x.code, x.dept].filter(Boolean).join(', ')) + '</small><small>Missing: ' + e(x.miss.join(', ')) + '</small></span></div>'; }).join('') + '</details>' : none('Everyone is set up.')) + '</div>' +
       '<div style="display:grid;gap:18px;min-width:0">' + sec('Late tasks', d.late > 8 ? 'Oldest 8 of ' + d.late : '', (d.lateList || []).length ? d.lateList.map(function (t) { APP.tasks[t.id] = t; return '<button class="li" onclick="openTask(' + t.id + ')">' + avatar(t.owner) + '<span class="g">' + e(t.task) + '<small>' + e(t.owner) + ', was due ' + e(fmtDate(t.current_due)) + '</small></span></button>'; }).join('') : none('Nothing is late.')) +
-      sec('Not signed in yet', ns.length ? ns.length + ' people' : '', ns.length ? '<div class="li"><span class="g">' + (noLogin ? '<b>' + noLogin + ' have no login.</b> HR gives them a PIN in HRMS, Set-up, Employee PINs.' : 'Everyone has a login.') + '<small>Nobody is scored before their first sign-in.</small></span></div><details><summary class="li" style="cursor:pointer;list-style-position:inside;display:list-item">See the names</summary>' + ns.map(function (x) { return '<div class="li"><span class="g">' + e(x.name) + '<small>' + e(x.dept || 'No department') + '</small></span>' + (x.login ? '' : '<span class="chip c-red">No login</span>') + '</div>'; }).join('') + '</details>' : none('Everyone has signed in.')) + '</div></div>';
+      (er.length ? sec('Jobs with nobody', er.length + ' jobs', er.map(function (x) { return '<div class="li"><span class="g">' + e(x.role) + '<small>' + x.items + (x.items === 1 ? ' checklist item' : ' checklist items') + ', nobody does it</small></span></div>'; }).join('')) : '') +
+      sec('Not signed in yet', ns.length ? ns.length + ' people' : '', ns.length ? '<div class="li"><span class="g">Nobody is scored before their first sign-in.</span></div><details><summary class="li" style="cursor:pointer;list-style-position:inside;display:list-item">See the names</summary>' + ns.map(function (x) { return '<div class="li"><span class="g">' + e(x.name) + '<small>' + e(x.dept || 'No department') + '</small></span></div>'; }).join('') + '</details>' : none('Everyone has signed in.')) + '</div></div>';
     $('view').innerHTML = h;
   });
 };
