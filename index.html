@@ -241,6 +241,7 @@ button.kpi{cursor:pointer}button.kpi:hover{border-color:#A8834F}
 .sct>header{position:static;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;background:none}
 .sct>header .muted{font-size:13px}
 .sct .tbl{border:none;border-radius:0}
+.trk{overflow-x:auto;margin-top:12px}.trk table{border-collapse:separate;border-spacing:2px;font-size:12.5px;min-width:0}.trk th,.trk td{padding:0;min-width:24px;height:28px;text-align:center;vertical-align:middle;border:none;background:#f7f2ec;border-radius:4px;font-weight:600}.trk th{background:none;color:var(--muted,#6b5d55)}.trk th:first-child,.trk td:first-child{position:sticky;left:0;z-index:1;background:#fff;text-align:left;min-width:150px;max-width:230px;padding:4px 8px 4px 14px;font-weight:500;line-height:1.3;border-radius:0;white-space:normal}.trk td:last-child{background:none;min-width:58px;white-space:nowrap;font-weight:400}.trk td.g{background:#dcefe0;color:#1c6b35}.trk td.y{background:#f6e6c4;color:#7a5410}.trk td.r{background:#f6d5d5;color:#9d1c22}.trk td.nt{color:#8a7d74}.trk .off{background:repeating-linear-gradient(135deg,#ece4db 0 3px,#f7f2ec 3px 6px)}.trk th.off{background:none;opacity:.5}
 .li{display:flex;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid #EFE7DC;min-height:52px;width:100%;font:inherit;color:inherit;text-align:left;background:none;border-left:none;border-right:none;border-bottom:none}
 .sct>.li:first-of-type,.sct>header+.li{border-top:none}button.li{cursor:pointer}button.li:hover{background:#FBF6EF}
 .li .g{flex:1;min-width:0;overflow-wrap:anywhere}.li .g small{display:block;color:var(--muted);font-size:13px}
@@ -748,7 +749,7 @@ VIEWS.clt = function () {
         '<div class="barw" style="flex:0 0 70px"><div style="width:' + pc + '%;background:' + (pc === 100 ? 'var(--green)' : +r.late ? 'var(--red)' : 'var(--gold)') + '"></div></div></summary>' +
         r.items.map(function (c) {
           var dn = c.status === 'Done' || c.status === 'Done late', bad = ['Not done', 'False tick', 'Overdue'].indexOf(c.status) > -1;
-          return '<div class="check"><span class="circ ' + (dn ? 'done' : bad ? 'red' : '') + '">' + (dn ? '✓' : '') + '</span><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span>' + e(c.task) + '</span><span class="muted">' + e(c.freq) + ' · by ' + e(c.due !== APP.today ? fmtDate(c.due) + ', ' : '') + e(c.time) + '</span></div><span class="chip ' + (c.status === 'Done' ? 'c-green' : c.status === 'Done late' ? 'c-gold' : bad ? 'c-red' : '') + '">' + e(c.status) + '</span></div>';
+          return '<div class="check"><span class="circ ' + (dn ? 'done' : bad ? 'red' : '') + '">' + (dn ? '✓' : '') + '</span><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span>' + e(c.task) + '</span><span class="muted">' + e(c.freq) + ' · by ' + e(c.due !== APP.today ? fmtDate(c.due) + ', ' : '') + e(c.time) + (c.note ? ' · ' + e(c.note) : '') + '</span></div><span class="chip ' + (c.status === 'Done' ? 'c-green' : c.status === 'Done late' ? 'c-gold' : bad ? 'c-red' : '') + '">' + (c.status === 'NA' ? 'Nothing to do' : e(c.status)) + '</span></div>';
         }).join('') + '</details>';
     }).join('') : '<p class="empty">Nobody in this group.</p>') + '</div>';
     $('view').innerHTML = h;
@@ -783,13 +784,13 @@ VIEWS.day = function () {
     var now = nowHM(), cut = (APP.cutoff || '19:00');
     APP.checks = {}; d.checks.forEach(function (c) { APP.checks[c.id] = c; });
     var isDone = function (c) { return ['Done', 'Done late'].indexOf(c.status) > -1; };
-    var doneN = d.checks.filter(isDone).length, totN = d.checks.length;
+    var doneN = d.checks.filter(isDone).length, totN = d.checks.filter(function (c) { return c.status !== 'NA'; }).length;
     var high = open.filter(function (t) { return t.priority === 'High'; }).length;
     // one list for today: checklist items at their time, tasks due today at the 7 PM cutoff
     var items = d.checks.map(function (c) { var t = String(c.due_time).slice(0, 5); return { kind: 'c', t: c.due_date < APP.today ? '00:00' : t, c: c, late: c.due_date < APP.today }; })
       .concat(due.filter(function (t) { return t.status !== 'QC pending'; }).map(function (t) { return { kind: 't', t: cut, k: t, late: t.current_due < APP.today }; }))
       .sort(function (x, y) { return x.t < y.t ? -1 : x.t > y.t ? 1 : 0; });
-    var pending = items.filter(function (i) { return i.kind === 't' || !isDone(i.c) && ['Not done', 'False tick'].indexOf(i.c.status) < 0; });
+    var pending = items.filter(function (i) { return i.kind === 't' || !isDone(i.c) && ['Not done', 'False tick', 'NA'].indexOf(i.c.status) < 0; });
     var next = pending[0];
     var h = '<div id="inst"></div>' + '<div class="hello" style="display:flex;gap:14px;align-items:center"><span onclick="photoSheet(APP.me.id, APP.me.name)" style="cursor:pointer">' + avatar(APP.me.name, false, 64) + '</span><div><span class="muted">' + e(fmtDate(APP.today)) + (APP.working ? '' : ' · holiday or weekly off') + '</span><h1>Namaste ' + e(APP.me.name) + '</h1><span class="muted">' + e(APP.me.role || '') + (APP.me.department ? ' · ' + e(APP.me.department) : '') + '</span></div></div>';
     // three tiles
@@ -805,18 +806,18 @@ VIEWS.day = function () {
       h += '<section class="next' + (next.late || next.t <= now ? ' late' : '') + '"><span class="tl">Do this next</span><b>' + e(nl) + '</b><div class="row" style="justify-content:space-between"><span>' + e(nt) + '</span>' +
         (next.kind === 'c' ? '<button class="btn small light" onclick="openTick(' + next.c.id + ')">Tick with proof</button>' : '<button class="btn small light" onclick="openTask(' + next.k.id + ')">Open task</button>') + '</div></section>';
       if (next.kind === 't') APP.tasks[next.k.id] = next.k;
-    } else if (totN || due.length) h += '<section class="next done"><span class="tl">All done for today</span><b>Everything on your list is ticked. Shabash.</b></section>';
+    } else if (d.checks.length || due.length) h += '<section class="next done"><span class="tl">All done for today</span><b>Everything on your list is ticked. Shabash.</b></section>';
     // timeline
     var tl = '', nowPut = false;
     items.forEach(function (i) {
       if (!nowPut && !i.late && i.t > now) { tl += '<div class="now"><span>Now ' + hm12(now) + '</span></div>'; nowPut = true; }
       var st, cls, act = '';
       if (i.kind === 'c') {
-        var c = i.c, dn = isDone(c), miss = ['Not done', 'False tick'].indexOf(c.status) > -1;
+        var c = i.c, na = c.status === 'NA', dn = isDone(c) || na, miss = ['Not done', 'False tick'].indexOf(c.status) > -1;
         cls = dn ? 'ok' : miss ? 'bad' : (i.late || i.t <= now) ? 'warn' : '';
-        st = dn ? '<span class="chip ' + (c.status === 'Done' ? 'c-green' : 'c-gold') + '">' + e(c.status) + '</span>' : miss ? '<span class="chip c-red">' + e(c.status) + '</span>' : '';
+        st = na ? '<span class="chip">Nothing to do</span>' : dn ? '<span class="chip ' + (c.status === 'Done' ? 'c-green' : 'c-gold') + '">' + e(c.status) + '</span>' : miss ? '<span class="chip c-red">' + e(c.status) + '</span>' : '';
         act = dn || miss ? '' : '<button class="btn sec small" onclick="openTick(' + c.id + ')">Tick</button>';
-        tl += '<div class="ev ' + cls + '"><span class="when">' + (i.late ? 'Late' : hm12(i.t)) + '</span><span class="dot"></span><div class="what"><span>' + e(c.task) + '</span><span class="muted">Checklist · ' + e(c.frequency) + '</span></div>' + st + act + '</div>';
+        tl += '<div class="ev ' + cls + '"><span class="when">' + (i.late ? 'Late' : hm12(i.t)) + '</span><span class="dot"></span><div class="what"><span>' + e(c.task) + '</span><span class="muted">' + (na ? e(c.note) : 'Checklist · ' + e(c.frequency) + (c.feed && c.feed.length ? ' · <b>' + c.feed.length + (c.feed.length === 1 ? ' purchase' : ' purchases') + ' in Gati</b>' : '')) + '</span></div>' + st + act + '</div>';
       } else {
         var k = i.k; APP.tasks[k.id] = k;
         cls = 'task-ev ' + ((i.late || i.t <= now) ? 'warn' : '');
@@ -826,7 +827,7 @@ VIEWS.day = function () {
     if (!nowPut && items.length) tl += '<div class="now"><span>Now ' + hm12(now) + '</span></div>';
     h += '<section class="card"><h2>Today</h2>' + (items.length ? '<div class="timeline">' + tl + '</div>' : '<p class="empty">' + (!APP.working ? 'Today is a holiday, so there is no checklist.' : d.hasList ? 'Nothing for today.' : d.noDept ? 'HR is still filling your department. Your checklist starts after that.' : 'Your job has no daily checklist. Tasks given to you will appear here.') + '</p>') + '</section>';
     var nx = d.next && d.next.items;
-    if (nx && (!totN || !pending.length)) h += sec('Next working day', fmtDate(d.next.date), nx.map(function (x) { return '<div class="li"><span class="g">' + e(x.task) + '<small>' + e(x.frequency) + ' checklist</small></span><b class="num">' + hm12(x.time) + '</b></div>'; }).join(''));
+    if (nx && !pending.length) h += sec('Next working day', fmtDate(d.next.date), nx.map(function (x) { return '<div class="li"><span class="g">' + e(x.task) + '<small>' + e(x.frequency) + ' checklist</small></span><b class="num">' + hm12(x.time) + '</b></div>'; }).join(''));
     var qc = open.filter(function (t) { return t.status === 'QC pending'; });
     if (qc.length) h += '<section class="list"><h2>Waiting for quality check</h2>' + qc.map(function (t) { return taskCard(t); }).join('') + '</section>';
     if (later.filter(function (t) { return t.status !== 'QC pending'; }).length) h += '<section class="list"><h2>Coming up</h2>' + later.filter(function (t) { return t.status !== 'QC pending'; }).map(function (t) { return taskCard(t); }).join('') + '</section>';
@@ -845,7 +846,11 @@ function checkRow(c) {
 }
 function openTick(id) {
   var c = APP.checks[id];
-  sheet('<h2>' + e(c.task) + '</h2>' + mediaBox('tm', 'Proof: photo, voice or file') + '<label>Or a link<input id="tl" placeholder="https://"></label><div id="te"></div><div class="row"><button class="btn" id="tb">Mark done</button><button class="btn sec" onclick="closeSheet()">Cancel</button></div>');
+  var fd = c.feed || [];
+  sheet('<h2>' + e(c.task) + '</h2>' + (c.feed ? '<div class="sct"><header><h2>Purchases in Gati</h2><span class="muted">' + (fd.length ? fd.length + ' to check' : 'None since the last check') + '</span></header>' + fd.map(function (x) { return '<div class="li"><span class="g">' + e(x.party) + '<small>' + e(x.no) + ', ' + e(x.kind) + ', ' + e(fmtDate(String(x.at).slice(0, 10))) + '</small></span><b class="num">₹' + Math.round(+x.amount || 0).toLocaleString('en-IN') + '</b></div>'; }).join('') + '</div>' : '') +
+    mediaBox('tm', 'Proof: ' + (c.proof_type || 'photo, voice or file')) + '<label>Or a link<input id="tl" placeholder="https://"></label><div id="te"></div><div class="row"><button class="btn" id="tb">Mark done</button><button class="btn sec" onclick="closeSheet()">Cancel</button></div>' +
+    (c.na && !fd.length ? '<div class="card"><label>Nothing to do for this? Write why<input id="nn" placeholder="No bill came today"></label><div><button class="btn sec" id="nb">Save as nothing to do</button></div><span class="muted">It does not count for or against your score.</span></div>' : ''));
+  if ($('nb')) $('nb').onclick = function () { var b = this; busy(b, true); call('api_tick_na', { p_log: id, p_note: $('nn').value.trim() }).then(function () { closeSheet(); toast('Saved'); go('day'); }).catch(function (m) { busy(b, false); errBox('te', m); }); };
   $('tb').onclick = function () {
     var b = this; busy(b, true);
     stopRec(); uploadFiles(MEDIA.tm, 'checklist/' + id).then(function (f) {
@@ -1151,11 +1156,36 @@ VIEWS.card = function () {
     h += '<div class="two">' + sec('Open work', d.open.length ? d.open.length + ' tasks' : '', d.open.length ? d.open.slice(0, 12).map(function (t) { return '<div class="li"><span class="g">' + e(t.task) + '<small>Due ' + e(fmtDate(t.due)) + (t.scored ? '' : ', not scored') + '</small></span>' + (t.late ? '<span class="chip c-red">Late</span>' : '') + '</div>'; }).join('') : none('No open tasks.')) +
       '<div style="display:grid;gap:18px;min-width:0">' + (w ? sec('Entered in Gati', 'For information, not scored', WORK.filter(function (x) { return +w[x[0]]; }).map(function (x) { return '<div class="li"><span class="g">' + x[2] + '</span><b class="num">' + (+w[x[0]]).toLocaleString('en-IN') + '</b></div>'; }).join('') || none('Nothing this week.')) : '') +
       sec('Last 6 weeks', '', '<div style="padding:14px 16px"><div class="wk">' + d.weeks.map(function (x) { return '<div><span class="num">' + (x.score === null ? '–' : pct(x.score)) + '</span><i style="height:' + (x.score === null ? 3 : Math.max(3, Math.min(70, x.score * 1.1))) + 'px;background:' + scoreCol(x.score) + '"></i><span>' + e(weekName(x.week).split(' – ')[0]) + '</span></div>'; }).join('') + '</div></div>') + '</div></div>';
-    h += '<section class="card"><h2>How the score is made</h2>' + rules() + '</section>';
+    h += '<div id="trk"></div><section class="card"><h2>How the score is made</h2>' + rules() + '</section>';
     if (!own) h += '<div><button class="btn sec" onclick="go(\'board\')">Back to scores</button></div>';
-    $('ptitle').textContent = own ? 'My score' : 'Scorecard'; $('view').innerHTML = h;
+    $('ptitle').textContent = own ? 'My score' : 'Scorecard'; $('view').innerHTML = h; drawTracker();
   });
 };
+
+// ---------- month tracker: fills itself from the ticks ----------
+var TMARK = { 'Done': ['✓', 'g', 'Done'], 'Done late': ['L', 'y', 'Done late'], 'NA': ['–', 'nt', 'Nothing to do'], 'Not done': ['✕', 'r', 'Not done'], 'False tick': ['✕', 'r', 'False tick'], 'Overdue': ['!', 'r', 'Late'], 'Open': ['', 'o', 'Open'] };
+function drawTracker(step) {
+  var m = APP.trkMonth || APP.today.slice(0, 8) + '01';
+  if (step) { var x = new Date(m + 'T00:00:00Z'); x.setUTCMonth(x.getUTCMonth() + step); m = APP.trkMonth = x.toISOString().slice(0, 10); }
+  return call('api_tracker', { p_person: APP.cardFor || null, p_month: m }).then(function (d) {
+    var box = $('trk'); if (!box) return; APP.trk = d;
+    var ds = []; for (var i = 1; i <= d.days; i++) ds.push(i);
+    var name = new Date(d.month + 'T00:00:00Z').toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    var nav = '<div class="row" style="padding:12px 16px 0"><button class="btn sec small" onclick="drawTracker(-1)">Earlier month</button><button class="btn sec small" onclick="drawTracker(1)">Next month</button>' + (d.daily.length || d.other.length ? '<button class="btn sec small" onclick="trackerFile()">Download for Excel</button>' : '') + '</div>';
+    var g = d.daily.length ? '<div class="trk"><table><thead><tr><th>Every day</th>' + ds.map(function (n) { return '<th class="' + (d.off.indexOf(n) > -1 ? 'off' : '') + '">' + n + '</th>'; }).join('') + '<th>Done</th></tr></thead><tbody>' + d.daily.map(function (q) {
+      var dn = 0, tt = 0;
+      return '<tr><td>' + e(q.task) + '</td>' + ds.map(function (n) { var c = q.days[n], k = c && TMARK[c.s]; if (c && c.s !== 'NA' && c.s !== 'Open') { tt++; if (c.s.indexOf('Done') === 0) dn++; } return '<td class="' + (k ? k[1] : d.off.indexOf(n) > -1 ? 'off' : '') + '"' + (k ? ' title="' + e(k[2] + (c.n ? ': ' + c.n : '')) + '"' : '') + '>' + (k ? k[0] : '') + '</td>'; }).join('') + '<td class="num"><b>' + dn + '</b> / ' + tt + '</td></tr>';
+    }).join('') + '</tbody></table></div><p class="muted" style="margin:0;padding:8px 16px 12px;font-size:13px">✓ done, L done late, ✕ not done, – nothing to do. Grey days are holidays.</p>' : '';
+    var o = d.other.map(function (q) { var k = TMARK[q.s]; return '<div class="li"><span class="g">' + e(q.task) + '<small>' + e(q.freq) + ', ' + e(fmtDate(q.d)) + (q.n ? ', ' + e(q.n) : '') + '</small></span><span class="chip ' + (k ? { g: 'c-green', y: 'c-gold', r: 'c-red' }[k[1]] || '' : '') + '">' + (k ? k[2] : 'Coming') + '</span></div>'; }).join('');
+    box.innerHTML = sec('Month tracker', e(name), nav + (g || o ? g + o : none('No checklist in this month.')));
+  }).catch(function (m) { if ($('trk')) $('trk').innerHTML = '<div class="err">' + e(m) + '</div>'; });
+}
+function trackerFile() {
+  var d = APP.trk, q = function (v) { v = String(v === null || v === undefined ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, w = function (c) { return c ? (TMARK[c.s] ? TMARK[c.s][2] : 'Coming') + (c.n ? ' (' + c.n + ')' : '') : ''; };
+  var out = [['Date'].concat(d.daily.map(function (x) { return x.task; }))]; for (var i = 1; i <= d.days; i++) out.push([d.month.slice(0, 8) + ('0' + i).slice(-2)].concat(d.daily.map(function (x) { return x.days[i] ? w(x.days[i]) : d.off.indexOf(i) > -1 ? 'Holiday' : ''; })));
+  out.push([], ['Date', 'Weekly and monthly work', 'Status']); d.other.forEach(function (x) { out.push([x.d, x.task, w(x)]); });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + out.map(function (r) { return r.map(q).join(','); }).join('\r\n')], { type: 'text/csv' })); a.download = d.name.replace(/[^A-Za-z0-9]+/g, '-') + '-' + d.month.slice(0, 7) + '.csv'; a.click();
+}
 
 // ---------- what each department entered in Gati ----------
 var WORK = [['designs', 'New designs', 'New designs made'], ['updates', 'Designs worked on', 'Designs worked on'], ['orders', 'Orders', 'Orders entered'], ['moves', 'Bag moves', 'Bag moves entered'], ['stones', 'Stone purchases', 'Stone purchases entered'], ['vouchers', 'Other vouchers', 'Other vouchers entered']];
@@ -1218,13 +1248,14 @@ function editCl(id) {
     '<label>Months (quarterly / yearly)<input id="cm" value="' + e(r.months || '') + '" placeholder="e.g. 1,4,7,10"></label>' +
     '<label>Due time<input id="cti" type="time" value="' + e(String(r.due_time || '18:00').slice(0, 5)) + '"></label></div>' +
     '<div class="grid"><label>Proof<input id="cp" value="' + e(r.proof_type || '') + '" placeholder="Photo, File, Screenshot…"></label>' +
-    '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="cl"' + (r.legal ? ' checked' : '') + '> Legal deadline (move earlier on holidays)</label>' +
+    '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="cl"' + (r.legal ? ' checked' : '') + '> Move earlier if the day is a holiday</label>' +
+    '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="cn"' + (r.na_ok ? ' checked' : '') + '> Some days there is nothing to do</label>' +
     '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="ca"' + (r.active ? ' checked' : '') + '> Switched on</label></div>' +
     '<div id="ce"></div><div class="row"><button class="btn" id="cs">Save</button><button class="btn sec" onclick="closeSheet()">Cancel</button></div>');
   $('cs').onclick = function () {
     var b = this; busy(b, true);
     call('api_checklist_save', { c: { id: id || '', task: $('ct').value.trim(), owner: $('co').value, role: $('cr').value.trim(), frequency: $('cf').value, due_day: $('cd').value.trim(),
-      months: $('cm').value.trim(), due_time: $('cti').value, proof_type: $('cp').value.trim(), legal: $('cl').checked, active: $('ca').checked, department: r.department || '' } })
+      months: $('cm').value.trim(), due_time: $('cti').value, proof_type: $('cp').value.trim(), legal: $('cl').checked, na_ok: $('cn').checked, active: $('ca').checked, department: r.department || '' } })
       .then(function () { closeSheet(); toast('Saved'); go('setup'); }).catch(function (m) { busy(b, false); errBox('ce', m); });
   };
 }
