@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#5A1324">
+<meta name="theme-color" content="#4E1820">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--bg:#F7F2EB;--card:#fff;--ink:#201D1D;--muted:#625A55;--line:#D7CDC0;--maroon:#5A1324;--gold:#7E5A27;--goldbg:#EFE3D0;--red:#A3262A;--redbg:#F7E1DF;--green:#2F6B3A;--greenbg:#E3F0E2;--chip:#ECE4D8}
+:root{--bg:#F7F2EB;--card:#fff;--ink:#201D1D;--muted:#625A55;--line:#D7CDC0;--maroon:#4E1820;--gold:#7E5A27;--goldbg:#EFE3D0;--red:#A3262A;--redbg:#F7E1DF;--green:#2F6B3A;--greenbg:#E3F0E2;--chip:#ECE4D8}
 @font-face{font-family:'Agatho';src:url('https://vidasha.com/cdn/shop/files/Agatho_Regular.woff2?v=1792749480') format('woff2'),url('https://vidasha.com/cdn/shop/files/Agatho_Regular.woff?v=1792749417') format('woff');font-weight:400;font-style:normal;font-display:swap}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -133,7 +133,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #snav button:hover,#snav a:hover{background:#3d1520}
 #snav button.on{background:#4a1a27;color:#fff;font-weight:700}
 #snav .ic{width:18px;text-align:center;opacity:.85}
-#snav .cnt{margin-left:auto;font-size:12px;background:#5A1324;border-radius:99px;padding:0 7px}
+#snav .cnt{margin-left:auto;font-size:12px;background:#4E1820;border-radius:99px;padding:0 7px}
 .sfoot{display:flex;align-items:center;gap:10px;border-top:1px solid #4a1a27;padding:12px 6px 2px;font-size:13px}
 .sfoot b{display:block;color:#fff;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sfoot span{color:#B99A8C;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -224,6 +224,52 @@ img.av{object-fit:cover;display:inline-block;background:var(--chip)}
 .agenda{display:none}
 @media(max-width:700px){.calg{display:none}.agenda{display:flex;flex-direction:column;gap:12px}}
 .btn.rec{background:var(--red);color:#fff;border-color:var(--red)}
+/* ---------- one look for every page ---------- */
+:focus-visible{outline:3px solid #A8834F;outline-offset:2px}
+.ic{display:inline-grid;place-items:center;width:22px;height:22px;flex:none}.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#snav .ic{width:20px;opacity:1}#snav button,#snav a{min-height:42px}
+#bnav button .ic{font-size:0;width:24px;height:24px}#bnav button .ic svg{width:22px;height:22px}
+#snav .cnt{background:#E9C9A0;color:#2B0A12;font-weight:700}
+.ph{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.ph>p{margin:0;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px;align-content:start;min-width:0}
+button.kpi{cursor:pointer}button.kpi:hover{border-color:#A8834F}
+.kpi .k{font-size:13px;font-weight:600;color:var(--muted)}.kpi b{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.kpi .s{font-size:13px;color:var(--muted)}
+.kpi.bad b{color:var(--red)}.kpi.good b{color:var(--green)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.sct{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.sct>header{position:static;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;background:none}
+.sct>header .muted{font-size:13px}
+.sct .tbl{border:none;border-radius:0}
+.li{display:flex;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid #EFE7DC;min-height:52px;width:100%;font:inherit;color:inherit;text-align:left;background:none;border-left:none;border-right:none;border-bottom:none}
+.sct>.li:first-of-type,.sct>header+.li{border-top:none}button.li{cursor:pointer}button.li:hover{background:#FBF6EF}
+.li .g{flex:1;min-width:0;overflow-wrap:anywhere}.li .g small{display:block;color:var(--muted);font-size:13px}
+.tbl table{min-width:0}th{letter-spacing:0;text-transform:none;font-size:13px;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr[onclick]{cursor:pointer}@media(hover:hover) and (min-width:701px){tr[onclick]:hover td{background:#FBF6EF}}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.tl-row .pr{font-size:13px;white-space:nowrap}
+@media(min-width:900px){#hNew{display:none}}
+td .barw{min-width:90px}
+.zero{color:#A79C90}
+.pbar{display:flex;align-items:center;gap:10px}.pbar b{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+.wk{display:flex;gap:8px;align-items:flex-end;height:110px}.wk>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;text-align:center;font-size:12px;color:var(--muted);height:100%}.wk i{display:block;border-radius:5px 5px 0 0;min-height:3px}
+.keyline{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}.keyline b{color:var(--ink)}
+.opts{display:grid;gap:8px}.opts label{flex-direction:row;align-items:center;gap:10px;font-weight:500;font-size:15px;border:1px solid #CFC3B3;border-radius:10px;padding:10px 12px;min-height:46px;cursor:pointer;background:#fff}.opts label:has(input:checked){border-color:var(--maroon);background:#F6E9EB}.opts input{width:18px;height:18px;accent-color:var(--maroon)}
+.fil{width:auto;max-width:100%;padding:8px 10px;min-height:38px}
+.tile .tl,.next .tl,.tl-head,#snav .sh,.calg .dh{text-transform:none;letter-spacing:0}.tile .tl,.next .tl{font-size:13px}#snav .sh{font-size:12.5px}
+@media(max-width:899px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  .kpi{padding:12px}.kpi b{font-size:26px}
+  .cards table,.cards tbody,.cards tr,.cards td{display:block;width:100%}.cards thead{display:none}
+  .cards tr{border-top:1px solid var(--line);padding:12px 16px;display:flex!important;flex-direction:column}.cards td.t{order:-1}
+  .tl-row .ttl{white-space:normal;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical}.cards tr:first-child{border-top:none}
+  .cards td{border:none;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right;align-items:center}
+  .cards td::before{content:attr(data-l);color:var(--muted);font-size:13.5px;text-align:left;flex:none}
+  .cards td.t{display:block;text-align:left;padding-bottom:6px}.cards td.t::before,.cards td:not([data-l])::before{content:none}
+  .cards td:not([data-l]):not(.t){justify-content:flex-start}.cards td input{min-width:0!important}
+  .cards td.z{display:none}
+  .btn.small,.pill{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -438,9 +484,27 @@ function pinIn(ev) {
     busy(b, false);
     if (r.error) return errBox('le', 'Could not reach the server. Try again.');
     if (r.data.error) return errBox('le', r.data.error);
+    if (r.data.mustChange) return ownPin(r.data.token, pin);
     return sb.auth.signOut({ scope: 'local' }).then(function () { setTok(r.data.token); start(); });
   });
   return false;
+}
+// the PIN from HR works once; then everyone chooses their own
+function pinFields() { return '<label>New PIN<input id="p1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label><label>New PIN again<input id="p2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label><div id="pne"></div>'; }
+function savePin(tok, old, b, done) {
+  var a = $('p1').value.trim();
+  if (!/^\d{6}$/.test(a)) return errBox('pne', 'The PIN has 6 digits.');
+  if (a !== $('p2').value.trim()) return errBox('pne', 'The two PINs are not the same.');
+  busy(b, true);
+  sb.rpc('hrms_emp_set_pin', { p_token: tok, p_old: old, p_new: a }).then(function (r) { busy(b, false); if (r.error || r.data.error) return errBox('pne', r.error ? 'It was not saved. Try again.' : r.data.error); done(); });
+}
+function ownPin(tok, old) {
+  $('view').innerHTML = '<div class="login"><h1>Set your own PIN</h1><p style="margin:0">Choose 6 numbers that only you know. Do not tell anyone, not even HR. The same PIN opens the HRMS staff app.</p><form class="card" id="opf">' + pinFields() + '<button class="btn" id="ops">Save and open</button></form></div>';
+  $('opf').onsubmit = function (ev) { ev.preventDefault(); savePin(tok, old, $('ops'), function () { sb.auth.signOut({ scope: 'local' }).then(function () { setTok(tok); start(); }); }); };
+}
+function pinSheet() {
+  sheet('<h2>Change my PIN</h2><label>PIN now<input id="p0" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password"></label>' + pinFields() + '<div class="row"><button class="btn" id="ops">Save</button><button class="btn sec" onclick="closeSheet()">Cancel</button></div>');
+  $('ops').onclick = function () { savePin(empTok(), $('p0').value.trim(), this, function () { closeSheet(); toast('Your new PIN works now, also in the HRMS staff app.'); }); };
 }
 function signOut() {
   var t = empTok(), p = t ? sb.rpc('hrms_emp_logout', { p_token: t }) : Promise.resolve();
@@ -472,27 +536,35 @@ var VIEWS = {};
 function canPeople() { return APP.me.access === 'Admin' || APP.me.access === 'EA' || APP.me.department === 'HR'; }
 function canCreate() { var a = APP.me.access; return a === 'Admin' || a === 'EA' || a === 'HOD' || APP.isTeamLead; }
 function isBig() { var a = APP.me.access; return a === 'Admin' || a === 'EA' || a === 'PC'; }
-var ICON = { clt: '☑', day: '☀', tasks: '☑', kanban: '▦', cal: '▤', new: '+', checks: '✓', board: '◆', team: '◎', setup: '≡', roles: '⚑', people: '☺', hub: '⌂', more: '⋯' };
-var TITLE = { clt: 'Checklists today', day: 'My Day', tasks: 'Tasks', kanban: 'Tasks', cal: 'Tasks', new: 'New task', checks: 'Checks', board: 'Monday board', team: 'My team', setup: 'Checklists', roles: 'Roles', people: 'People' };
+var SVG = {
+  over: '<path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/>', day: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+  tasks: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.5-2M4 12l1 1 1.5-2M4 18l1 1 1.5-2"/>', kanban: '<path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z"/>', cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
+  new: '<path d="M12 5v14M5 12h14"/>', clt: '<path d="M4 4h16v16H4zM8 12l3 3 5-6"/>', checks: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11l2 2 3-3.5"/>', board: '<path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/>',
+  card: '<path d="M4 16a8 8 0 1 1 16 0M12 16l4-5M4 20h16"/>', work: '<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>', team: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.500 6 6M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3 2.800 3 5.500"/>', setup: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  roles: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>', people: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.500-6.500 8-6.500s8 2.500 8 6.500"/>', hub: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>', out: '<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>', pin: '<path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/>'
+}, ICON = {}; Object.keys(SVG).forEach(function (k) { ICON[k] = '<svg viewBox="0 0 24 24" aria-hidden="true">' + SVG[k] + '</svg>'; });
+var TITLE = { over: 'Overview', work: 'Department work', card: 'Scorecard', clt: 'Checklists today', day: 'My day', tasks: 'Tasks', kanban: 'Tasks', cal: 'Tasks', new: 'New task', checks: 'Checks', board: 'Scores', team: 'My team', setup: 'Checklist set-up', roles: 'Roles', people: 'People' };
 function navList() {
-  var a = APP.me.access, work = [['day', 'My Day'], ['tasks', 'Tasks'], ['kanban', 'Board'], ['cal', 'Calendar']], manage = [];
-  if (a === 'Admin' || a === 'EA') manage.push(['clt', 'Checklists today'], ['checks', 'Checks'], ['board', 'Monday board'], ['setup', 'Checklist setup']);
-  else if (a === 'PC') manage.push(['clt', 'Checklists today'], ['checks', 'Checks'], ['board', 'Board & scores'], ['setup', 'Checklist setup']);
-  else if (a === 'HOD') manage.push(['clt', 'Checklists today'], ['team', 'My team'], ['checks', 'Checks'], ['board', 'Scores'], ['setup', 'Checklist setup']);
-  else if (APP.isTeamLead) manage.push(['team', 'My team'], ['checks', 'Checks'], ['board', 'Scores'], ['setup', 'Checklist setup']);
-  else manage.push(['board', 'My score']);
-  if (canPeople()) manage.push(['roles', 'Roles'], ['people', 'People']);
-  return { work: work, manage: manage };
+  var a = APP.me.access, work = [['day', 'My day'], ['tasks', 'Tasks'], ['kanban', 'Board'], ['cal', 'Calendar']], manage = [], setup = [];
+  if (isBig()) manage.push(['over', 'Overview'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
+  else if (a === 'HOD') manage.push(['team', 'My team'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
+  else if (APP.isTeamLead) manage.push(['team', 'My team'], ['board', 'Scores'], ['checks', 'Checks']);
+  else work.push(['card', 'My score']);
+  if (isBig() || a === 'HOD' || APP.isTeamLead) setup.push(['setup', 'Checklist set-up']);
+  if (canPeople()) setup.push(['roles', 'Roles'], ['people', 'People']);
+  return { work: work, manage: manage, setup: setup };
 }
-function tabs() { var n = navList(); return n.work.concat(n.manage); }
+function tabs() { var n = navList(); return n.work.concat(n.manage, n.setup); }
 function go(v) {
+  if (v !== 'card') APP.cardFor = null;
   APP.view = v; APP.tasks = {};
   var n = navList(), taskish = ['tasks', 'kanban', 'cal'].indexOf(v) > -1;
   var btn = function (x) { return '<button class="' + (x[0] === v || (x[0] === 'tasks' && v === 'tasks') ? 'on' : '') + '" onclick="go(\'' + x[0] + '\')"><span class="ic">' + ICON[x[0]] + '</span>' + x[1] + '</button>'; };
-  $('snav').innerHTML = '<span class="sh">My work</span>' + n.work.map(btn).join('') + '<span class="sh">Manage</span>' + n.manage.map(btn).join('') +
+  var part = function (t, l) { return l.length ? '<span class="sh">' + t + '</span>' + l.map(btn).join('') : ''; };
+  $('snav').innerHTML = (isBig() ? part('Company', n.manage) + part('My work', n.work) : part('My work', n.work) + part('My team', n.manage)) + part('Set-up', n.setup) +
     (APP.me.access === 'Admin' ? '<span class="sh">Navrasa</span><a href="hub.html"><span class="ic">' + ICON.hub + '</span>All systems (Hub)</a>' : '');
-  var bn = [['day', 'My Day'], ['tasks', 'Tasks'], ['kanban', 'Board'], ['cal', 'Calendar']];
-  $('bnav').innerHTML = bn.map(function (x) { return '<button class="' + (x[0] === v ? 'on' : '') + '" onclick="go(\'' + x[0] + '\')"><span class="ic">' + ICON[x[0]] + '</span>' + x[1] + '</button>'; }).join('') +
+  var bn = isBig() ? [['over', 'Overview'], ['tasks', 'Tasks'], ['board', 'Scores'], ['day', 'My day']] : [['day', 'My day'], ['tasks', 'Tasks'], ['cal', 'Calendar'], APP.me.access === 'HOD' || APP.isTeamLead ? ['board', 'Scores'] : ['card', 'My score']];
+  $('bnav').innerHTML = bn.map(function (x) { return '<button class="' + (x[0] === v ? 'on' : '') + '" data-v="' + x[0] + '" onclick="go(\'' + x[0] + '\')"><span class="ic">' + ICON[x[0]] + '</span>' + x[1] + '</button>'; }).join('') +
     '<button class="' + (bn.every(function (x) { return x[0] !== v; }) ? 'on' : '') + '" onclick="moreMenu()"><span class="ic">' + ICON.more + '</span>More</button>';
   $('ptitle').textContent = TITLE[v] || '';
   $('vtabs').innerHTML = taskish ? [['tasks', 'List'], ['kanban', 'Board'], ['cal', 'Calendar']].map(function (x) { return '<button class="' + (x[0] === v ? 'on' : '') + '" onclick="go(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') : '';
@@ -503,11 +575,11 @@ function go(v) {
   window.scrollTo(0, 0);
 }
 function moreMenu() {
-  var n = navList(), items = n.manage.concat(canCreate() ? [['new', 'New task']] : []);
-  var mine = '<button class="card task" style="flex-direction:row;align-items:center;gap:12px" onclick="photoSheet(APP.me.id, APP.me.name)">' + avatar(APP.me.name) + '<b>My photo</b></button>';
-  sheet('<h2>More</h2><div class="list">' + mine + items.map(function (x) { return '<button class="card task" style="flex-direction:row;align-items:center;gap:12px" onclick="go(\'' + x[0] + '\')"><span style="font-size:20px;width:24px;text-align:center">' + ICON[x[0]] + '</span><b>' + x[1] + '</b></button>'; }).join('') +
-    (APP.me.access === 'Admin' ? '<a class="card task" style="flex-direction:row;align-items:center;gap:12px;text-decoration:none" href="hub.html"><span style="font-size:20px;width:24px;text-align:center">' + ICON.hub + '</span><b>All Navrasa systems (Hub)</b></a>' : '') +
-    '<button class="card task" style="flex-direction:row;align-items:center;gap:12px" onclick="signOut()"><span style="font-size:20px;width:24px;text-align:center">⇥</span><b>Sign out</b></button></div>');
+  var n = navList(), first = [].map.call($('bnav').querySelectorAll('button'), function (x) { return x.dataset.v; });
+  var items = n.manage.concat(n.work, n.setup).filter(function (x) { return first.indexOf(x[0]) < 0; });
+  var li = function (ic, t, js) { return '<button class="li" onclick="' + js + '"><span class="ic">' + ICON[ic] + '</span><b class="g">' + t + '</b></button>'; };
+  sheet('<h2>More</h2><div class="sct">' + (canCreate() ? li('new', 'New task', "go('new')") : '') + items.map(function (x) { return li(x[0], x[1], "go('" + x[0] + "')"); }).join('') + '</div>' +
+    '<div class="sct">' + (APP.me.access === 'Admin' ? li('hub', 'All systems (Hub)', "location.href='hub.html'") : '') + (empTok() ? li('pin', 'Change my PIN', 'pinSheet()') : '') + li('out', 'Sign out', 'signOut()') + '</div>');
 }
 function avatar(name, sm, px) {
   var sz = px ? 'width:' + px + 'px;height:' + px + 'px;font-size:' + Math.round(px / 2.8) + 'px;' : '';
@@ -549,12 +621,13 @@ function loadTasks() {
 }
 function filtered() {
   var q = (APP.q || '').toLowerCase().trim();
-  return (APP.allTasks || []).filter(function (t) { return !q || (t.task + ' ' + t.owner + ' ' + t.given_by + ' ' + (t.related || '')).toLowerCase().indexOf(q) > -1; });
+  return (APP.allTasks || []).filter(function (t) { return (!APP.fDept || (t.department || 'No department') === APP.fDept) && (!APP.fKind || (APP.fKind === 'auto') === !!t.source); }).filter(function (t) { return !q || (t.task + ' ' + t.owner + ' ' + t.given_by + ' ' + (t.related || '')).toLowerCase().indexOf(q) > -1; });
 }
 function scopeBar() {
   var ss = scopes();
   return '<div class="row" style="justify-content:space-between"><div class="scope">' + (ss.length > 1 ? ss.map(function (x) { return '<button class="pill' + (x[0] === APP.scope ? ' on' : '') + '" onclick="APP.scope=\'' + x[0] + '\';go(APP.view)">' + x[1] + '</button>'; }).join('') : '') + '</div>' +
-    '<span class="muted">' + filtered().length + ' tasks</span></div>';
+    '<div class="row">' + (APP.scope === 'all' ? '<select class="fil" aria-label="Department" onchange="APP.fDept=this.value;redraw()"><option value="">All departments</option>' + Object.keys((APP.allTasks || []).reduce(function (a, t) { a[t.department || 'No department'] = 1; return a; }, {})).sort().map(function (d) { return '<option' + (d === APP.fDept ? ' selected' : '') + '>' + e(d) + '</option>'; }).join('') + '</select>' : '') +
+    '<select class="fil" aria-label="Kind of task" onchange="APP.fKind=this.value;redraw()">' + [['', 'All tasks'], ['auto', 'Made by the system'], ['hand', 'Given by a person']].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === (APP.fKind || '') ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select><span class="muted">' + filtered().length + ' tasks</span></div></div>';
 }
 function redraw() { if (APP.view === 'tasks') drawList(); else if (APP.view === 'kanban') drawBoard(); else if (APP.view === 'cal') drawCal(); }
 var isOpen = function (t) { return ['Sent', 'Accepted', 'Rework', 'Red Flag'].indexOf(t.status) > -1; };
@@ -592,7 +665,7 @@ function drawList() {
     if (!col) h += rows.map(function (t) {
       APP.tasks[t.id] = t; var late = isOpen(t) && t.current_due < APP.today;
       return '<button class="tl-row" onclick="openTask(' + t.id + ')">' + circ(t) +
-        '<span style="min-width:0"><span class="ttl" style="display:block">' + e(t.task) + '</span><span class="sub">' + (APP.scope !== 'mine' ? '<span class="mob">' + e(t.owner) + ' · </span>' : '') + (t.status === 'Rework' ? 'Rework · ' : '') + 'From ' + e(t.given_by) + (t.related ? ' · ' + e(t.related) : '') + ((t.updates || []).length ? ' · ' + t.updates.length + ' update' + (t.updates.length > 1 ? 's' : '') : '') + '</span></span>' +
+        '<span style="min-width:0"><span class="ttl" style="display:block">' + e(t.task) + '</span><span class="sub">' + (APP.scope !== 'mine' ? '<span class="mob">' + e(t.owner) + ' · </span>' : '') + (t.status === 'Rework' ? 'Rework · ' : '') + (t.source ? 'From ' + ({ gati: 'Gati', stock: 'Gati', order: 'Gati', npd: 'NPD' }[t.source] || 'HRMS') : 'From ' + e(t.given_by)) + (t.related ? ' · ' + e(t.related) : '') + ((t.updates || []).length ? ' · ' + t.updates.length + ' update' + (t.updates.length > 1 ? 's' : '') : '') + '</span></span>' +
         '<span class="who2">' + avatar(t.owner, true) + '<span>' + e(t.owner) + '</span></span>' +
         '<span class="due' + (late ? ' late' : '') + '">' + e(dueLabel(t.current_due)) + '</span>' +
         '<span class="pr"><span class="pdot p-' + e(t.priority) + '"></span>' + e(t.priority) + '</span></button>';
@@ -723,8 +796,8 @@ VIEWS.day = function () {
     var pctDone = totN ? Math.round(doneN * 100 / totN) : 0;
     h += '<div class="tiles">' +
       '<div class="tile"><span class="tl">Today’s checklist</span><b>' + doneN + '<small> of ' + totN + ' done</small></b><div class="barw"><div style="width:' + pctDone + '%;background:var(--green)"></div></div></div>' +
-      '<div class="tile"><span class="tl">My open tasks</span><b>' + open.length + '<small>' + (high ? ' · ' + high + ' high' : '') + '</small></b><span class="muted">' + (due.length ? due.length + ' due today or late' : 'None due today') + '</span></div>' +
-      '<div class="tile dark"><span class="tl">My score this week</span><b>' + (d.score === null ? '0%' : pct(d.score)) + '</b><span>' + (d.score === null ? 'Nothing missed yet. Keep it at 0.' : 'Minus = work not done on time. Bring it to 0.') + (d.last !== null ? ' Last week ' + pct(d.last) + '.' : '') + '</span></div>' +
+      '<div class="tile"><span class="tl">My open tasks</span><b>' + open.length + '<small>' + (high ? high + ' high' : '') + '</small></b><span class="muted">' + (due.length ? due.length + ' due today or late' : 'None due today') + '</span></div>' +
+      '<div class="tile dark" onclick="go(\'card\')" style="cursor:pointer" title="See why"><span class="tl">My score this week</span><b>' + (d.score === null ? '0%' : pct(d.score)) + '</b><span>' + (d.score === null ? 'Nothing missed yet. Keep it at 0.' : 'Minus = work not done on time. Bring it to 0.') + (d.last !== null ? ' Last week ' + pct(d.last) + '.' : '') + '</span></div>' +
       '</div>';
     // next up
     if (next) {
@@ -751,7 +824,7 @@ VIEWS.day = function () {
       }
     });
     if (!nowPut && items.length) tl += '<div class="now"><span>Now ' + hm12(now) + '</span></div>';
-    h += '<section class="card"><h2>My day</h2>' + (items.length ? '<div class="timeline">' + tl + '</div>' : '<p class="empty">Nothing for today. New tasks and checklist items appear here and in your calendar.</p>') + '</section>';
+    h += '<section class="card"><h2>Today</h2>' + (items.length ? '<div class="timeline">' + tl + '</div>' : '<p class="empty">Nothing for today. New tasks and checklist items appear here and in your calendar.</p>') + '</section>';
     var qc = open.filter(function (t) { return t.status === 'QC pending'; });
     if (qc.length) h += '<section class="list"><h2>Waiting for quality check</h2>' + qc.map(function (t) { return taskCard(t); }).join('') + '</section>';
     if (later.filter(function (t) { return t.status !== 'QC pending'; }).length) h += '<section class="list"><h2>Coming up</h2>' + later.filter(function (t) { return t.status !== 'QC pending'; }).map(function (t) { return taskCard(t); }).join('') + '</section>';
@@ -776,7 +849,7 @@ function openTick(id) {
     stopRec(); uploadFiles(MEDIA.tm, 'checklist/' + id).then(function (f) {
       var proof = f.concat($('tl').value.trim() ? [$('tl').value.trim()] : []);
       return call('api_tick', { p_log: id, p_proof: proof });
-    }).then(function (r) { closeSheet(); toast(r.status === 'Done' ? 'Done on time' : 'Done late (counts 50%)'); go('day'); })
+    }).then(function (r) { closeSheet(); toast(r.status === 'Done' ? 'Done on time' : 'Done late (−' + APP.pts.late + ')'); go('day'); })
       .catch(function (m) { busy(b, false); errBox('te', m); });
   };
 }
@@ -789,22 +862,23 @@ function openTask(id) {
   signLinks([t.attachments, t.proof].concat((t.updates || []).map(function (u) { return u.files; }))).then(function (sg) {
     var mine = t.owner === APP.me.name, open = ['Sent', 'Accepted', 'Rework'].indexOf(t.status) > -1;
     var h = '<div class="chips">' + prioChip(t.priority) + stageChip(t) + '<span class="chip">T' + t.id + '</span></div><h1 style="font-size:26px">' + e(t.task) + '</h1>';
-    h += '<div class="card"><span class="chip c-gold" style="align-self:flex-start">Done means</span><span>' + e(t.done_means) + '</span><span class="muted">Proof needed: ' + e(t.proof_type) + '</span></div>';
+    h += '<div class="card"><span class="chip c-gold" style="align-self:flex-start">Done means</span><span>' + e(t.done_means) + '</span>' + (t.source || t.proof_type === 'None' ? '' : '<span class="muted">Proof needed: ' + e(t.proof_type) + '</span>') + '</div>';
     if (t.attachments && t.attachments.length) h += '<div class="card links"><b>Voice note / photo from ' + e(t.given_by) + '</b>' + links(t.attachments, sg) + '</div>';
-    h += '<div class="grid" style="font-size:14px"><div><span class="muted">Owner</span><br><b>' + e(t.owner) + '</b></div><div><span class="muted">Given by</span><br><b>' + e(t.given_by) + '</b></div>' +
+    h += '<div class="facts"><div><span class="muted">Owner</span><br><b>' + e(t.owner) + '</b></div><div><span class="muted">Given by</span><br><b>' + e(t.given_by) + '</b></div>' +
       '<div><span class="muted">First date</span><br><b>' + e(fmtDate(t.target_date)) + '</b></div><div><span class="muted">Current due</span><br><b>' + e(fmtDate(t.current_due)) + ', 7 PM</b></div></div>';
     if (t.rework_note) h += '<div class="err">Rework: ' + e(t.rework_note) + '</div>';
     if (t.proof && t.proof.length) h += '<div class="card links"><b>Proof</b>' + links(t.proof, sg) + '</div>';
     if (t.updates && t.updates.length) h += '<div class="card"><b>Updates</b>' + t.updates.map(function (u) { return '<div style="border-top:1px solid var(--line);padding-top:6px"><span class="muted" style="font-size:12px">' + e(u.by) + ' · ' + e(fmtDate(String(u.at).slice(0, 16))) + '</span>' + (u.note ? '<div>' + e(u.note) + '</div>' : '') + '<div class="links">' + links(u.files, sg) + '</div></div>'; }).join('') + '</div>';
     if (t.proposal_status === 'Pending') h += '<div class="card"><b>New date asked: ' + e(fmtDate(t.proposed_date)) + '</b><span class="muted">Waiting for the EA.</span></div>';
     if (mine && open) {
-      if (t.source) h += '<div class="card"><h2>Closes by itself</h2><span class="muted">Complete this step in ' + e(String(t.source).toUpperCase()) + '. This task then closes automatically within 15 minutes.</span></div>';
+      if (t.source === 'order') h += '<div class="card"><h2>What happened on the call?</h2><div class="opts">' + [['Paid', 'Paid'], ['Will pay', 'Will pay on a date'], ['No answer', 'No answer, I will call again'], ['No payment due', 'No payment is due'], ['Problem', 'There is a problem']].map(function (x) { return '<label><input type="radio" name="oc" value="' + x[0] + '" onchange="$(\'ocdw\').hidden=this.value!==\'Will pay\'">' + x[1] + '</label>'; }).join('') + '</div><label id="ocdw" hidden>Date the client will pay<input type="date" id="ocd" min="' + APP.today + '"></label>' + noteBox('ocn', 'What the client said') + '<button class="btn" onclick="outcome(' + id + ',this)">Save</button></div>';
+      else if (t.source) h += '<div class="card"><h2>Closes by itself</h2><span class="muted">Complete this step in ' + ({ gati: 'Gati', stock: 'Gati', npd: 'NPD' }[t.source] || 'HRMS') + '. This task then closes automatically within 15 minutes.</span></div>';
       else h += '<div class="card"><h2>Mark done</h2>' + mediaBox('dm', 'Proof: photo, voice or file') + '<label>Or a proof link<input id="dl" placeholder="https://"></label>' + noteBox('dn', 'Comment (optional)') + '<button class="btn" id="db">Mark done with proof</button></div>';
       h += '<details class="card"><summary style="cursor:pointer;font-weight:600">Add an update (still working)</summary>' + noteBox('un', 'What is the status?') + mediaBox('um', 'Voice note, photo or file (optional)') + '<button class="btn sec" id="ub">Save update</button></details>';
       h += '<details class="card"><summary style="cursor:pointer;font-weight:600">Blocked by someone, or need more time?</summary>' +
         '<label>Blocked by<select id="bb">' + APP.users.map(function (u) { return '<option>' + e(u.name) + '</option>'; }).join('') + '</select></label><label>What are you waiting for?<input id="bn"></label>' +
         '<button class="btn sec" onclick="act(' + id + ',\'blocked\',{by:$(\'bb\').value,note:$(\'bn\').value},this)">Send to coordinator</button>' +
-        (t.stage === 'Original' && !t.extension_used && t.status !== 'Sent' ? '<label>Ask once for a new date (at least 24 hours before the deadline, counts 20%)<input type="date" id="xd"></label><button class="btn sec" onclick="act(' + id + ',\'extension\',{date:$(\'xd\').value},this)">Ask new date</button>' : '') + '</details>';
+        (t.stage === 'Original' && !t.extension_used && t.status !== 'Sent' ? '<label>Ask once for a new date (at least 24 hours before the deadline)<input type="date" id="xd"></label><button class="btn sec" onclick="act(' + id + ',\'extension\',{date:$(\'xd\').value},this)">Ask new date</button>' : '') + '</details>';
     }
     h += '<div id="pe"></div><details><summary class="muted" style="cursor:pointer">History</summary><pre class="log">' + e(t.log) + '</pre></details><button class="btn sec" onclick="closeSheet()">Close</button>';
     sheet(h);
@@ -847,6 +921,10 @@ function dictate(id) {
   r.onerror = function (ev) { if (ev.error === 'not-allowed') toast('Allow the microphone to speak.'); };
   r.onend = function () { DICT = null; b.textContent = 'Speak'; b.classList.remove('rec'); };
   r.start(); b.textContent = 'Stop'; b.classList.add('rec');
+}
+function outcome(id, b) {
+  var r = document.querySelector('input[name=oc]:checked'); if (!r) return errBox('pe', 'Choose what happened.');
+  act(id, 'outcome', { result: r.value, date: r.value === 'Will pay' ? $('ocd').value : '', note: $('ocn').value.trim() }, b);
 }
 function act(id, action, data, btn) {
   busy(btn, true);
@@ -978,7 +1056,7 @@ function submitTask() {
 VIEWS.checks = function () {
   return call('api_queues').then(function (q) {
     return signLinks(q.qc.map(function (t) { return t.proof; }).concat(q.spot.map(function (c) { return c.proof; }))).then(function (sg) {
-      var h = '<div><h1>Checks</h1><span class="muted">Compare the proof with "Done means". Anything not checked within 24 working hours is approved automatically and counted against the checker.</span></div>';
+      var h = '<div><span class="muted">Compare the proof with "Done means". Anything not checked within 24 working hours is approved automatically.</span></div>';
       h += '<section class="list"><h2>Quality check (' + q.qc.length + ')</h2>' + (q.qc.length ? q.qc.map(function (t) {
         return '<div class="card"><div class="chips">' + prioChip(t.priority) + '<span class="chip ' + (t.deadline_result === 'On time' ? 'c-green' : 'c-red') + '">' + e(t.deadline_result || 'On time') + '</span><span class="chip">' + e(t.owner) + '</span><span class="chip c-gold">Auto-approves ' + e(fmtDate(t.auto_at)) + '</span></div>' +
           '<b>' + e(t.task) + '</b><span class="muted">Done means: ' + e(t.done_means) + '</span><div class="links">' + links(t.proof, sg) + '</div>' +
@@ -1010,25 +1088,86 @@ function rfCard(t) {
 }
 
 // ---------- board ----------
+function scoreCol(x) { return x === null || x === undefined ? '#C9BEB0' : x <= 5 ? '#2F6B3A' : x <= 15 ? '#A8834F' : '#A3262A'; }
+function scoreBar(x) { return '<div class="pbar"><b>' + pct(x) + '</b><div class="barw"><div style="width:' + (x === null || x === undefined ? 0 : Math.max(3, Math.min(100, x * 2.5))) + '%;background:' + scoreCol(x) + '"></div></div></div>'; }
+function rules() { var p = APP.pts; return '<div class="keyline"><span>Not done <b>−' + p.notDone + '</b></span><span>Late <b>−' + p.late + '</b></span><span>Sent back <b>−' + p.quality + '</b></span><span>False done <b>−' + p['false'] + '</b></span><span>On time <b>0</b></span></div>'; }
+function n0(x) { return +x ? '<span>' + (+x).toLocaleString('en-IN') + '</span>' : '<span class="zero">0</span>'; }
+function sec(title, note, body) { return '<section class="sct"><header><h2>' + title + '</h2>' + (note ? '<span class="muted">' + note + '</span>' : '') + '</header>' + body + '</section>'; }
+function none(t) { return '<p class="empty" style="padding:14px 16px;margin:0">' + t + '</p>'; }
+function openCard(name) { APP.cardFor = name; APP.cardWeek = APP.boardWeek || null; go('card'); }
+function q1(s) { return e(String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
+function weekBar(week, last, key, view) {
+  return '<div class="row"><button class="btn sec small" onclick="APP.' + key + '=\'' + addDays(week, -7) + '\';go(\'' + view + '\')">Earlier</button>' + (week < last ? '<button class="btn sec small" onclick="APP.' + key + '=\'' + addDays(week, 7) + '\';go(\'' + view + '\')">Later</button>' : '') + '</div>';
+}
+function weekName(w) { var f = function (d) { return new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); }; return f(w) + ' – ' + f(addDays(w, 6)); }
+
+// ---------- overview for Admin, EA and PC ----------
+VIEWS.over = function () {
+  return call('api_overview').then(function (d) {
+    var w = d.waiting, wait = w.qc + w.dates + w.blocks + w.redFlags, dep = d.depts || [], st = d.stages || [], ns = d.notSigned || [], noLogin = ns.filter(function (x) { return !x.login; }).length;
+    var kpi = function (k, b, s2, cls, js) { return '<button class="kpi ' + (cls || '') + '" onclick="' + js + '"><span class="k">' + k + '</span><b>' + b + '</b><span class="s">' + s2 + '</span></button>'; };
+    var ago = d.gatiAt ? Math.round((Date.now() - new Date(d.gatiAt)) / 60000) : null, sick = ago === null || ago > 90 || d.syncFail > 0;
+    var h = '<div class="ph"><p class="muted">' + e(fmtDate(d.today)) + (d.working ? '' : ', holiday') + '. ' + (sick ? '<b style="color:var(--red)">Gati data is ' + (ago === null ? 'missing' : ago > 90 ? 'old: ' + Math.round(ago / 60) + ' hours' : 'fresh, but a background job failed') + '.</b>' : 'Gati data from ' + ago + ' minutes ago.') + '</p></div>';
+    h += '<div class="kpis">' + kpi('Late tasks', d.late, 'of ' + d.open + ' open', d.late ? 'bad' : 'good', "APP.scope='all';go('tasks')") +
+      kpi('Checklists done today', d.checkTotal ? d.checkDone + ' / ' + d.checkTotal : '–', d.checkTotal ? Math.round(d.checkDone * 100 / d.checkTotal) + '% done' : d.working ? 'None due yet' : 'None on a holiday', '', "go('clt')") +
+      kpi('Waiting for a check', wait, wait ? [[w.qc, 'done work'], [w.dates, 'new dates'], [w.blocks, 'blocked'], [w.redFlags, 'red flags']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') : 'Nothing waiting', wait ? 'bad' : 'good', "go('checks')") +
+      kpi('Team score this week', d.score === null ? '–' : pct(d.score), d.score === null ? 'Nothing scored yet' : 'Closer to 0 is better', '', "APP.boardWeek='" + d.week + "';go('board')") + '</div>';
+    h += sec('Departments', d.signed + ' of ' + d.people + ' people have signed in', '<div class="tbl cards"><table><thead><tr><th>Department</th><th class="n">People</th><th class="n">Signed in</th><th class="n">Open tasks</th><th class="n">Late</th><th class="n">Checklist today</th><th>Score this week</th></tr></thead><tbody>' + dep.map(function (r) {
+      return '<tr onclick="APP.scope=\'all\';APP.fDept=\'' + q1(r.dept) + '\';go(\'tasks\')"><td class="t"><b>' + e(r.dept) + '</b></td><td class="n" data-l="People">' + r.people + '</td><td class="n" data-l="Signed in">' + n0(r.signed) + '</td><td class="n" data-l="Open tasks">' + n0(r.open) + '</td><td class="n" data-l="Late">' + (+r.late ? '<b style="color:var(--red)">' + r.late + '</b>' : n0(0)) + '</td><td class="n" data-l="Checklist today">' + (+r.total ? r.done + ' / ' + r.total : '<span class="zero">–</span>') + '</td><td data-l="Score this week">' + (r.score === null ? '<span class="zero">Not scored yet</span>' : scoreBar(+r.score)) + '</td></tr>';
+    }).join('') + '</tbody></table></div>');
+    h += '<div class="two">' + sec('Production in Gati', 'Bags past the usual days', st.length ? '<div class="tbl cards"><table><thead><tr><th>Stage</th><th class="n">Bags</th><th class="n">Past limit</th><th class="n">Over 30 days</th></tr></thead><tbody>' + st.map(function (r) {
+      return '<tr><td class="t"><b>' + e(r.label) + '</b><br><span class="muted">' + e(r.owner || 'No owner') + ', limit ' + r.lim + ' days</span></td><td class="n" data-l="Bags">' + n0(r.bags) + '</td><td class="n" data-l="Past limit">' + (+r.past ? '<b style="color:var(--red)">' + r.past + '</b>' : n0(0)) + '</td><td class="n" data-l="Over 30 days">' + n0(r.stuck) + '</td></tr>';
+    }).join('') + '</tbody></table></div>' : none('No bags.')) +
+      '<div style="display:grid;gap:18px;min-width:0">' + sec('Late tasks', d.late > 8 ? 'Oldest 8 of ' + d.late : '', (d.lateList || []).length ? d.lateList.map(function (t) { APP.tasks[t.id] = t; return '<button class="li" onclick="openTask(' + t.id + ')">' + avatar(t.owner) + '<span class="g">' + e(t.task) + '<small>' + e(t.owner) + ', was due ' + e(fmtDate(t.current_due)) + '</small></span></button>'; }).join('') : none('Nothing is late.')) +
+      sec('Not signed in yet', ns.length ? ns.length + ' people' : '', ns.length ? '<div class="li"><span class="g">' + (noLogin ? '<b>' + noLogin + ' have no login.</b> HR gives them a PIN in HRMS, Set-up, Employee PINs.' : 'Everyone has a login.') + '<small>Nobody is scored before their first sign-in.</small></span></div><details><summary class="li" style="cursor:pointer;list-style-position:inside;display:list-item">See the names</summary>' + ns.map(function (x) { return '<div class="li"><span class="g">' + e(x.name) + '<small>' + e(x.dept || 'No department') + '</small></span>' + (x.login ? '' : '<span class="chip c-red">No login</span>') + '</div>'; }).join('') + '</details>' : none('Everyone has signed in.')) + '</div></div>';
+    $('view').innerHTML = h;
+  });
+};
+
+// ---------- scores ----------
 VIEWS.board = function () {
   return call('api_board', { p_week: APP.boardWeek || null }).then(function (b) {
-    var h = '<div class="row" style="justify-content:space-between;align-items:flex-end"><div><span class="muted">Week of ' + e(fmtDate(b.week)) + '</span><h1>Work not done, by person</h1></div>' +
-      '<div class="row"><button class="btn sec small" onclick="APP.boardWeek=\'' + addDays(b.week, -7) + '\';go(\'board\')">‹ Earlier</button>' +
-      (b.week < b.thisWeek ? '<button class="btn sec small" onclick="APP.boardWeek=\'' + addDays(b.week, 7) + '\';go(\'board\')">Later ›</button>' : '') + '</div></div>';
-    if (b.all) {
-      var best = b.rows.filter(function (r) { return r.change !== null && r.change > 0; }).sort(function (x, y) { return y.change - x.change; }).slice(0, 3);
-      h += '<div class="grid"><div class="score"><b style="font-size:34px">' + pct(b.teamPct) + '</b><span>Whole team</span></div>' +
-        '<div class="card"><b style="font-size:30px;color:var(--red)">' + b.rows.reduce(function (a, r) { return a + r.rf; }, 0) + '</b><span class="muted">Red Flags this week</span></div>' +
-        '<div class="card"><b style="font-size:30px;color:var(--gold)">' + b.rows.reduce(function (a, r) { return a + r.open; }, 0) + '</b><span class="muted">Open in Rev 1 or Rev 2</span></div></div>';
-      if (best.length) h += '<div class="card" style="background:var(--greenbg);border:none;flex-direction:row;flex-wrap:wrap;gap:8px 20px"><b style="color:var(--green)">Most improved</b>' + best.map(function (r) { return '<span>' + e(r.person) + ' <b>+' + r.change + ' pts</b></span>'; }).join('') + '</div>';
-    }
-    h += '<div class="tbl"><table><thead><tr><th>Person</th><th style="width:30%">Score</th><th>Tasks</th><th>Checklist</th><th>Last week</th><th>Change</th><th>In revision</th><th>Red Flags</th></tr></thead><tbody>' +
-      (b.rows.length ? b.rows.map(function (r) {
-        var m = r.score === null ? 0 : Math.min(100, r.score * 2), col = r.score === null ? '#ccc' : r.score <= 10 ? '#2F6B3A' : r.score <= 20 ? '#AF7F3E' : '#A3262A';
-        return '<tr><td><b>' + e(r.person) + '</b><br><span class="muted">' + e(r.role) + '</span></td><td><div class="row" style="flex-wrap:nowrap"><b class="num" style="width:48px;text-align:right">' + pct(r.score) + '</b><div class="barw"><div style="width:' + m + '%;background:' + col + '"></div></div></div>' + (r.low ? '<span class="muted">Low load</span>' : '') + '</td>' +
-          '<td class="num">' + pct(r.task_pct) + '</td><td class="num">' + pct(r.check_pct) + '</td><td class="num">' + pct(r.last) + '</td><td style="font-weight:700;color:' + (r.change === null ? 'inherit' : r.change >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (r.change === null ? '–' : r.change >= 0 ? '▲ ' + r.change : '▼ ' + (-r.change)) + '</td><td class="num">' + r.open + '</td><td class="num" style="font-weight:700;color:' + (r.rf ? 'var(--red)' : 'inherit') + '">' + r.rf + '</td></tr>';
-      }).join('') : '<tr><td colspan="8" class="empty">No scores for this week yet.</td></tr>') + '</tbody></table></div>';
-    h += '<p class="muted">Score = tasks and checklists, half each. Tasks are weighted High 3, Medium 2, Low 1.</p>';
+    var rows = b.rows.slice().sort(function (x, y) { return (y.score === null ? -1 : y.score) - (x.score === null ? -1 : x.score); }), up = rows.filter(function (r) { return r.change > 0; }).sort(function (x, y) { return y.change - x.change; }).slice(0, 3);
+    var h = '<div class="ph"><p><b>' + e(weekName(b.week)) + '</b><br><span class="muted">Minus shows work not done well. 0% is best.</span></p>' + weekBar(b.week, b.thisWeek, 'boardWeek', 'board') + '</div>';
+    if (b.all) h += '<div class="kpis"><div class="kpi"><span class="k">Whole team</span><b>' + pct(b.teamPct) + '</b><span class="s">All scored work</span></div><div class="kpi"><span class="k">People scored</span><b>' + rows.filter(function (r) { return r.score !== null; }).length + '</b><span class="s">After their first sign-in</span></div><div class="kpi"><span class="k">Red flags</span><b>' + rows.reduce(function (a, r) { return a + r.rf; }, 0) + '</b><span class="s">Not done or false done</span></div><div class="kpi"><span class="k">Most improved</span><b style="font-size:19px">' + (up.length ? e(up[0].person) : '–') + '</b><span class="s">' + (up.length ? '+' + up[0].change + ' points' : 'Needs two weeks') + '</span></div></div>';
+    h += '<section class="sct"><div class="tbl cards"><table><thead><tr><th>Person</th><th style="width:26%">Score</th><th class="n">Tasks</th><th class="n">Checklists</th><th class="n">Last week</th><th class="n">Days present</th><th class="n">Days late</th><th class="n">Absent</th></tr></thead><tbody>' + (rows.length ? rows.map(function (r) {
+      return '<tr onclick="openCard(\'' + q1(r.person) + '\')"><td class="t"><b>' + e(r.person) + '</b><br><span class="muted">' + e(r.role || r.dept || '') + '</span></td><td data-l="Score">' + scoreBar(r.score) + (r.low && r.score !== null ? '<span class="muted">Little work this week</span>' : '') + '</td><td class="n" data-l="Tasks">' + pct(r.task_pct) + '</td><td class="n" data-l="Checklists">' + pct(r.check_pct) + '</td><td class="n" data-l="Last week">' + pct(r.last) + '</td><td class="n" data-l="Days present">' + (r.present === null ? '–' : r.present) + '</td><td class="n" data-l="Days late">' + (r.late_days === null ? '–' : n0(r.late_days)) + '</td><td class="n" data-l="Absent">' + (r.absent === null ? '–' : n0(r.absent)) + '</td></tr>';
+    }).join('') : '<tr><td colspan="8" class="t">' + none('No scores for this week yet. They start the night after a person first signs in.') + '</td></tr>') + '</tbody></table></div></section>';
+    h += '<section class="card"><h2>How the score is made</h2>' + rules() + '<span class="muted">Tasks and checklists count half each. A High task counts 3 times, Medium 2, Low 1. Attendance comes from HRMS and is shown beside the score, not taken from it. Tasks the system makes from Gati are not scored yet.</span></section>';
+    $('view').innerHTML = h;
+  });
+};
+VIEWS.card = function () {
+  return call('api_scorecard', { p_person: APP.cardFor || null, p_week: APP.cardWeek || null }).then(function (d) {
+    var s = d.score || {}, sc = s.score === undefined ? null : s.score, a = d.att, w = d.work, own = d.name === APP.me.name; APP.cardFor = d.name;
+    var h = '<div class="ph"><div class="row" style="flex-wrap:nowrap">' + avatar(d.name, false, 52) + '<div><h1 style="font-size:26px">' + e(d.name) + '</h1><span class="muted">' + e([d.role, d.dept === d.role ? '' : d.dept].filter(Boolean).join(', ')) + '</span></div></div>' + weekBar(d.week, d.thisWeek, 'cardWeek', 'card') + '</div>';
+    h += '<div class="kpis"><div class="kpi"><span class="k">Score, ' + e(weekName(d.week)) + '</span><b style="color:' + (sc === null ? 'inherit' : scoreCol(sc)) + '">' + pct(sc) + '</b><span class="s">' + (sc === null ? (d.since ? 'Nothing scored yet' : 'Starts at the first sign-in') : '0% is best') + '</span></div><div class="kpi"><span class="k">Tasks</span><b>' + pct(s.task_pct) + '</b><span class="s">Half of the score</span></div><div class="kpi"><span class="k">Checklists</span><b>' + pct(s.check_pct) + '</b><span class="s">Half of the score</span></div><div class="kpi"><span class="k">Attendance</span><b>' + (a ? a.present + (a.present === 1 ? ' day' : ' days') : '–') + '</b><span class="s">' + (a ? a.late + ' late, ' + a.absent + ' absent' : 'No thumb punches') + '</span></div></div>';
+    h += sec('Why this score', '', d.items.length ? d.items.map(function (i) { return '<div class="li"><span class="g">' + e(i.what || i.source) + '<small>' + e(({ 'Rev 1': 'Done late', 'Rev 2': 'Done late', 'Red Flag': 'Not done', 'False Done': 'Marked done but not done', Extension: 'New date was approved' })[i.reason] || i.reason) + ', ' + e(fmtDate(i.d)) + '</small></span><b class="num" style="color:' + (+i.miss ? 'var(--red)' : 'var(--green)') + '">' + (+i.miss ? '−' + Math.round(i.miss) : '0') + '</b></div>'; }).join('') : none('Nothing was scored in this week.'));
+    h += '<div class="two">' + sec('Open work', d.open.length ? d.open.length + ' tasks' : '', d.open.length ? d.open.slice(0, 12).map(function (t) { return '<div class="li"><span class="g">' + e(t.task) + '<small>Due ' + e(fmtDate(t.due)) + (t.scored ? '' : ', not scored') + '</small></span>' + (t.late ? '<span class="chip c-red">Late</span>' : '') + '</div>'; }).join('') : none('No open tasks.')) +
+      '<div style="display:grid;gap:18px;min-width:0">' + (w ? sec('Entered in Gati', 'For information, not scored', WORK.filter(function (x) { return +w[x[0]]; }).map(function (x) { return '<div class="li"><span class="g">' + x[2] + '</span><b class="num">' + (+w[x[0]]).toLocaleString('en-IN') + '</b></div>'; }).join('') || none('Nothing this week.')) : '') +
+      sec('Last 6 weeks', '', '<div style="padding:14px 16px"><div class="wk">' + d.weeks.map(function (x) { return '<div><span class="num">' + (x.score === null ? '–' : pct(x.score)) + '</span><i style="height:' + (x.score === null ? 3 : Math.max(3, Math.min(70, x.score * 1.1))) + 'px;background:' + scoreCol(x.score) + '"></i><span>' + e(weekName(x.week).split(' – ')[0]) + '</span></div>'; }).join('') + '</div></div>') + '</div></div>';
+    h += '<section class="card"><h2>How the score is made</h2>' + rules() + '</section>';
+    if (!own) h += '<div><button class="btn sec" onclick="go(\'board\')">Back to scores</button></div>';
+    $('ptitle').textContent = own ? 'My score' : 'Scorecard'; $('view').innerHTML = h;
+  });
+};
+
+// ---------- what each department entered in Gati ----------
+var WORK = [['designs', 'New designs', 'New designs made'], ['updates', 'Designs worked on', 'Designs worked on'], ['orders', 'Orders', 'Orders entered'], ['moves', 'Bag moves', 'Bag moves entered'], ['stones', 'Stone purchases', 'Stone purchases entered'], ['vouchers', 'Other vouchers', 'Other vouchers entered']];
+VIEWS.work = function () {
+  var k = APP.workRange || '7', to = APP.today, from = k === 'm' ? to.slice(0, 8) + '01' : addDays(to, k === '1' ? 0 : k === '7' ? -6 : -29);
+  return call('api_work', { p_from: from, p_to: to }).then(function (d) {
+    var g = {}; d.rows.forEach(function (r) { (g[r.dept] = g[r.dept] || []).push(r); });
+    var h = '<div class="ph"><div class="scope">' + [['1', 'Today'], ['7', '7 days'], ['30', '30 days'], ['m', 'This month']].map(function (x) { return '<button class="pill' + (x[0] === k ? ' on' : '') + '" onclick="APP.workRange=\'' + x[0] + '\';go(\'work\')">' + x[1] + '</button>'; }).join('') + '</div><span class="muted">From Gati, ' + e(fmtDate(d.from)) + (d.from === d.to ? '' : ' to ' + fmtDate(d.to)) + '</span></div>';
+    h += Object.keys(g).sort().map(function (dep) {
+      var rows = g[dep], cols = WORK.filter(function (c) { return rows.some(function (r) { return +r[c[0]]; }); });
+      if (!cols.length) return sec(e(dep), '', none(rows.map(function (r) { return e(r.name); }).join(', ') + ': nothing entered in this time.'));
+      var tot = function (c) { return rows.reduce(function (a, r) { return a + +r[c]; }, 0); };
+      return sec(e(dep), '', '<div class="tbl cards"><table><thead><tr><th>Person</th>' + cols.map(function (c) { return '<th class="n">' + c[1] + '</th>'; }).join('') + '<th class="n">Last entry</th></tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr' + (isBig() ? ' onclick="openCard(\'' + q1(r.name) + '\')"' : '') + '><td class="t"><b>' + e(r.name) + '</b><br><span class="muted">' + e(r.role || '') + '</span></td>' + cols.map(function (c) { return '<td class="n" data-l="' + c[1] + '">' + n0(r[c[0]]) + '</td>'; }).join('') + '<td class="n" data-l="Last entry">' + (r.last_at ? e(fmtDate(r.last_at)) : '<span class="zero">None</span>') + '</td></tr>';
+      }).join('') + (rows.length > 1 ? '<tr><td class="t"><b>Together</b></td>' + cols.map(function (c) { return '<td class="n" data-l="' + c[1] + '"><b>' + tot(c[0]).toLocaleString('en-IN') + '</b></td>'; }).join('') + '<td class="z"></td></tr>' : '') + '</tbody></table></div>');
+    }).join('');
+    h += '<p class="muted" style="margin:0">Counts what was entered under each Gati login. "Designs worked on" shows only the last person who changed a design. Accounts, QC, dispatch and marketing do little or nothing in Gati, so they are not measured here.</p>';
     $('view').innerHTML = h;
   });
 };
@@ -1036,7 +1175,7 @@ VIEWS.board = function () {
 // ---------- HOD team ----------
 VIEWS.team = function () {
   return call('api_team').then(function (d) {
-    var h = '<div><h1>My team</h1><span class="muted">If you pass a company task to your team, it stays in your name.</span></div>';
+    var h = '<div><span class="muted">If you pass a company task to your team, it stays in your name.</span></div>';
     h += '<section class="list"><h2>My company tasks · count in my score</h2>' + (d.mine.length ? d.mine.map(function (t) { return taskCard(t); }).join('') : '<p class="empty">None open.</p>') + '</section>';
     h += '<section class="list"><h2>Team tasks I gave · not in company score</h2>' + (d.given.length ? d.given.map(function (t) { return taskCard(t, 'To ' + t.owner); }).join('') : '<p class="empty">None open.</p>') + '</section>';
     h += '<section class="card"><h2>Team checklists today</h2>' + (d.team.length ? d.team.map(function (n) {
@@ -1053,12 +1192,12 @@ VIEWS.setup = function () {
     APP.cl = {}; rows.forEach(function (r) { APP.cl[r.id] = r; });
     var depts = {}; APP.users.forEach(function (u) { if (u.department) depts[u.department] = 1; }); rows.forEach(function (r) { if (r.department) depts[r.department] = 1; });
     var on = rows.filter(function (r) { return r.active; }).length;
-    var h = '<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>Checklists</h1><span class="muted">' + on + ' of ' + rows.length + ' switched on. Give each item an owner and switch it on when the HOD agrees.</span></div>' +
+    var h = '<div class="row" style="justify-content:space-between;align-items:flex-end"><div><span class="muted">' + on + ' of ' + rows.length + ' switched on. Give each item an owner and switch it on when the HOD agrees.</span></div>' +
       '<div class="row"><select id="sdep" style="width:auto" onchange="APP.setupDept=this.value||null;go(\'setup\')"><option value="">All departments</option>' + Object.keys(depts).sort().map(function (d) { return '<option' + (d === APP.setupDept ? ' selected' : '') + '>' + e(d) + '</option>'; }).join('') + '</select>' +
       '<button class="btn small" onclick="editCl()">Add item</button></div></div>';
-    h += '<div class="tbl"><table><thead><tr><th>On</th><th>Item</th><th>Owner</th><th>How often</th><th>Due</th><th></th></tr></thead><tbody>' + rows.map(function (r) {
-      return '<tr><td>' + (r.active ? '<span class="chip c-green">On</span>' : '<span class="chip">Off</span>') + '</td><td>' + e(r.task) + '<br><span class="muted">' + e(r.role || '') + ' · proof: ' + e(r.proof_type || '') + '</span></td><td>' + (r.owner ? e(r.owner) : '<span class="muted">No owner</span>') + '</td>' +
-        '<td>' + e(r.frequency) + '</td><td class="num">' + e((r.due_day ? r.due_day + (r.months ? ' (months ' + r.months + ')' : '') + ', ' : '') + String(r.due_time).slice(0, 5)) + '</td><td><button class="btn sec small" onclick="editCl(' + r.id + ')">Edit</button></td></tr>';
+    h += '<div class="tbl cards"><table><thead><tr><th>On</th><th>Item</th><th>Owner</th><th>How often</th><th>Due</th><th></th></tr></thead><tbody>' + rows.map(function (r) {
+      return '<tr><td data-l="Status">' + (r.active ? '<span class="chip c-green">On</span>' : '<span class="chip">Off</span>') + '</td><td class="t">' + e(r.task) + '<br><span class="muted">' + e(r.role || '') + ' · proof: ' + e(r.proof_type || '') + '</span></td><td data-l="Owner">' + (r.owner ? e(r.owner) : '<span class="muted">No owner</span>') + '</td>' +
+        '<td data-l="How often">' + e(r.frequency) + '</td><td class="num" data-l="Due">' + e((r.due_day ? r.due_day + (r.months ? ' (months ' + r.months + ')' : '') + ', ' : '') + String(r.due_time).slice(0, 5)) + '</td><td><button class="btn sec small" onclick="editCl(' + r.id + ')">Edit</button></td></tr>';
     }).join('') + '</tbody></table></div>';
     $('view').innerHTML = h;
   });
@@ -1089,11 +1228,11 @@ function editCl(id) {
 VIEWS.roles = function () {
   return call('api_roles').then(function (rows) {
     APP.roles = rows;
-    var h = '<div><h1>Roles</h1><span class="muted">Who does each job. The person named here gets that role\'s checklist in the app and in Google Calendar. When someone leaves, replace the name and press Save. Several people: separate names with commas. Nobody: leave it empty.</span></div>';
+    var h = '<div><span class="muted">Who does each job. The person named here gets that role\'s checklist in the app. When someone leaves, replace the name and press Save. Several people: separate names with commas. Nobody: leave it empty.</span></div>';
     var dep = '';
-    h += '<div class="tbl"><table><thead><tr><th>Department</th><th>Role</th><th>Person(s)</th><th>Items</th><th></th></tr></thead><tbody>' + rows.map(function (r, i) {
+    h += '<div class="tbl cards"><table><thead><tr><th>Department</th><th>Role</th><th>Person(s)</th><th>Items</th><th></th></tr></thead><tbody>' + rows.map(function (r, i) {
       var d = r.department === dep ? '' : r.department; dep = r.department;
-      return '<tr><td>' + e(d) + '</td><td><b>' + e(r.role) + '</b></td><td><input id="ro' + i + '" value="' + e(r.people) + '" style="min-width:200px"></td><td>' + r.items + '</td>' +
+      return '<tr><td class="' + (d ? 't' : 'z') + '">' + e(d) + '</td><td data-l="Role"><b>' + e(r.role) + '</b></td><td data-l="Person(s)"><input id="ro' + i + '" value="' + e(r.people) + '" style="min-width:200px"></td><td data-l="Items">' + r.items + '</td>' +
         '<td><button class="btn sec small" onclick="saveRole(' + i + ',this)">Save</button></td></tr>';
     }).join('') + '</tbody></table></div>';
     $('view').innerHTML = h;
@@ -1102,7 +1241,7 @@ VIEWS.roles = function () {
 function saveRole(i, b) {
   busy(b, true);
   call('api_assign_role', { p_role: APP.roles[i].role, p_names: $('ro' + i).value })
-    .then(function () { busy(b, false); toast('Saved. Calendar updates within 15 minutes.'); })
+    .then(function () { busy(b, false); toast('Saved'); })
     .catch(function (m) { busy(b, false); toast(String(m)); });
 }
 
@@ -1111,11 +1250,11 @@ VIEWS.people = function () {
   return call('api_people').then(function (rows) {
     APP.pp = {}; rows.forEach(function (r) { APP.pp[r.id] = r; if (r.photo) { APP.photos = APP.photos || {}; APP.photos[r.name] = r.photo; } });
     var noPhoto = rows.filter(function (r) { return r.active && !r.photo; }).length;
-    var h = '<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>People</h1><span class="muted">People, department and manager come from HRMS each morning. Add or remove people there. Here you set only role, access and Google email.' + '</span></div></div>';
-    h += '<div class="tbl"><table><thead><tr><th>Photo</th><th>Name</th><th>Role</th><th>Department</th><th>HOD</th><th>Access</th><th>Login</th><th></th></tr></thead><tbody>' + rows.map(function (r) {
+    var h = '<div class="row" style="justify-content:space-between;align-items:flex-end"><div><span class="muted">People, department and manager come from HRMS each morning. Add or remove people there. Here you set only role, access and Google email.' + '</span></div></div>';
+    h += '<div class="tbl cards"><table><thead><tr><th>Photo</th><th>Name</th><th>Role</th><th>Department</th><th>HOD</th><th>Access</th><th>Login</th><th></th></tr></thead><tbody>' + rows.map(function (r) {
       var login = r.staff_code ? 'Code ' + r.staff_code : (r.email || '<span style="color:var(--red)">Missing</span>');
-      return '<tr style="' + (r.active ? '' : 'opacity:.5') + '"><td><span style="cursor:pointer" onclick="photoSheet(' + r.id + ',\'' + e(r.name).replace(/'/g, "\\'") + '\')">' + (r.photo ? '<img class="av" src="' + e(r.photo) + '" alt="">' : '<span class="muted">–</span>') + '</span></td><td><b>' + e(r.name) + '</b></td><td>' + e(r.role || '') + '</td><td>' + e(r.department || '') + '</td><td>' + e(r.hod || '') + '</td><td>' + e(r.access) + '</td>' +
-        '<td>' + (r.staff_code ? e(login) : (r.email ? e(r.email) : login)) + (r.linked ? ' <span class="chip c-green">signed in</span>' : '') + '</td><td><button class="btn sec small" onclick="editPerson(' + r.id + ')">Edit</button></td></tr>';
+      return '<tr style="' + (r.active ? '' : 'opacity:.5') + '"><td class="z"><span style="cursor:pointer" onclick="photoSheet(' + r.id + ',\'' + e(r.name).replace(/'/g, "\\'") + '\')">' + (r.photo ? '<img class="av" src="' + e(r.photo) + '" alt="">' : '' + avatar(r.name) + '') + '</span></td><td class="t"><b>' + e(r.name) + '</b></td><td data-l="Role">' + e(r.role || '–') + '</td><td data-l="Department">' + e(r.department || '–') + '</td><td data-l="HOD">' + e(r.hod || '–') + '</td><td data-l="Access">' + e(r.access) + '</td>' +
+        '<td data-l="Login">' + (r.staff_code ? e(login) : (r.email ? e(r.email) : login)) + (r.linked ? ' <span class="chip c-green">signed in</span>' : '') + '</td><td><button class="btn sec small" onclick="editPerson(' + r.id + ')">Edit</button></td></tr>';
     }).join('') + '</tbody></table></div>';
     $('view').innerHTML = h;
   });
@@ -1140,12 +1279,12 @@ function editPerson(id) {
 // ---------- start ----------
 function start() {
   return call('api_boot').then(function (b) {
-    APP.me = b.me; APP.users = b.users; APP.today = b.today; APP.working = b.working; APP.maxMB = b.maxMB; APP.highCap = b.highCap; APP.cutoff = b.cutoff; APP.stt = !!b.stt; APP.isTeamLead = b.isTeamLead;
+    APP.me = b.me; APP.pts = b.pts || { notDone: 40, late: 33, quality: 10, 'false': 80 }; APP.users = b.users; APP.today = b.today; APP.working = b.working; APP.maxMB = b.maxMB; APP.highCap = b.highCap; APP.cutoff = b.cutoff; APP.stt = !!b.stt; APP.isTeamLead = b.isTeamLead;
     $('hdr').hidden = false; $('side').hidden = false; $('bnav').hidden = false; $('shell').classList.remove('noshell');
     $('sName').textContent = b.me.name; $('sRole').textContent = b.me.role || b.me.access; APP.photos = {}; (b.users || []).forEach(function (u) { if (u.photo) APP.photos[u.name] = u.photo; }); if (b.me.photo) APP.photos[b.me.name] = b.me.photo;
     $('sAv').outerHTML = '<span id="sAv" onclick="photoSheet(APP.me.id, APP.me.name)" style="cursor:pointer" title="Change my photo">' + avatar(b.me.name) + '</span>';
     $('sNew').hidden = $('hNew').hidden = !canCreate();
-    go('day');
+    go(isBig() ? 'over' : 'day');
   }).catch(function (m) { setTok(''); sb.auth.signOut({ scope: 'local' }); showLogin(m); });
 }
 sb.auth.getSession().then(function (r) {
