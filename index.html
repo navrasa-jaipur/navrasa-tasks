@@ -538,18 +538,18 @@ function canPeople() { return APP.me.access === 'Admin' || APP.me.access === 'EA
 function canCreate() { var a = APP.me.access; return a === 'Admin' || a === 'EA' || a === 'HOD' || APP.isTeamLead; }
 function isBig() { var a = APP.me.access; return a === 'Admin' || a === 'EA' || a === 'PC'; }
 var SVG = {
-  over: '<path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/>', day: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+  att: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M15.500 11l2 2 4-4.500"/>', over: '<path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/>', day: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
   tasks: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.5-2M4 12l1 1 1.5-2M4 18l1 1 1.5-2"/>', kanban: '<path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z"/>', cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
   new: '<path d="M12 5v14M5 12h14"/>', clt: '<path d="M4 4h16v16H4zM8 12l3 3 5-6"/>', checks: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11l2 2 3-3.5"/>', board: '<path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/>',
   card: '<path d="M4 16a8 8 0 1 1 16 0M12 16l4-5M4 20h16"/>', work: '<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>', team: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.500 6 6M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3 2.800 3 5.500"/>', setup: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
   roles: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>', people: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.500-6.500 8-6.500s8 2.500 8 6.500"/>', hub: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>', out: '<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>', pin: '<path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/>'
 }, ICON = {}; Object.keys(SVG).forEach(function (k) { ICON[k] = '<svg viewBox="0 0 24 24" aria-hidden="true">' + SVG[k] + '</svg>'; });
-var TITLE = { over: 'Overview', work: 'Department work', card: 'Scorecard', clt: 'Checklists today', day: 'My day', tasks: 'Tasks', kanban: 'Tasks', cal: 'Tasks', new: 'New task', checks: 'Checks', board: 'Scores', team: 'My team', setup: 'Checklist set-up', roles: 'Roles', people: 'People' };
+var TITLE = { att: 'Who is in', over: 'Overview', work: 'Department work', card: 'Scorecard', clt: 'Checklists today', day: 'My day', tasks: 'Tasks', kanban: 'Tasks', cal: 'Tasks', new: 'New task', checks: 'Checks', board: 'Scores', team: 'My team', setup: 'Checklist set-up', roles: 'Roles', people: 'People' };
 function navList() {
   var a = APP.me.access, work = [['day', 'My day'], ['tasks', 'Tasks'], ['kanban', 'Board'], ['cal', 'Calendar']], manage = [], setup = [];
-  if (isBig()) manage.push(['over', 'Overview'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
-  else if (a === 'HOD') manage.push(['team', 'My team'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
-  else if (APP.isTeamLead) manage.push(['team', 'My team'], ['board', 'Scores'], ['checks', 'Checks']);
+  if (isBig()) manage.push(['over', 'Overview'], ['att', 'Who is in'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
+  else if (a === 'HOD') manage.push(['team', 'My team'], ['att', 'Who is in'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
+  else if (APP.isTeamLead) manage.push(['team', 'My team'], ['att', 'Who is in'], ['board', 'Scores'], ['checks', 'Checks']);
   else work.push(['card', 'My score']);
   if (isBig() || a === 'HOD' || APP.isTeamLead) setup.push(['setup', 'Checklist set-up']);
   if (canPeople()) setup.push(['roles', 'Roles'], ['people', 'People']);
@@ -1121,6 +1121,7 @@ VIEWS.over = function () {
       kpi('Checklists done today', d.checkTotal ? d.checkDone + ' / ' + d.checkTotal : '–', d.checkTotal ? Math.round(d.checkDone * 100 / d.checkTotal) + '% done' : d.working ? 'None due yet' : 'None on a holiday', '', "go('clt')") +
       kpi('Waiting for a check', wait, wait ? [[w.qc, 'done work'], [w.dates, 'new dates'], [w.blocks, 'blocked'], [w.redFlags, 'red flags']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') : 'Nothing waiting', wait ? 'bad' : 'good', "go('checks')") +
       kpi('Team score this week', d.score === null ? '–' : pct(d.score), d.score === null ? 'Nothing scored yet' : 'Closer to 0 is better', '', "APP.boardWeek='" + d.week + "';go('board')") + '</div>';
+    h += '<div id="attnow"></div>';
     h += sec('Departments', d.signed + ' of ' + d.people + ' people have signed in', '<div class="tbl cards"><table><thead><tr><th>Department</th><th class="n">People</th><th class="n">Signed in</th><th class="n">Open tasks</th><th class="n">Late</th><th class="n">Checklist today</th><th>Score this week</th></tr></thead><tbody>' + dep.map(function (r) {
       return '<tr onclick="APP.scope=\'all\';APP.fDept=\'' + q1(r.dept) + '\';go(\'tasks\')"><td class="t"><b>' + e(r.dept) + '</b></td><td class="n" data-l="People">' + r.people + '</td><td class="n" data-l="Signed in">' + n0(r.signed) + '</td><td class="n" data-l="Open tasks">' + n0(r.open) + '</td><td class="n" data-l="Late">' + (+r.late ? '<b style="color:var(--red)">' + r.late + '</b>' : n0(0)) + '</td><td class="n" data-l="Checklist today">' + (+r.total ? r.done + ' / ' + r.total : '<span class="zero">–</span>') + '</td><td data-l="Score this week">' + (r.score === null ? '<span class="zero">Not scored yet</span>' : scoreBar(+r.score)) + '</td></tr>';
     }).join('') + '</tbody></table></div>');
@@ -1132,6 +1133,38 @@ VIEWS.over = function () {
       '<div style="display:grid;gap:18px;min-width:0">' + sec('Late tasks', d.late > 8 ? 'Oldest 8 of ' + d.late : '', (d.lateList || []).length ? d.lateList.map(function (t) { APP.tasks[t.id] = t; return '<button class="li" onclick="openTask(' + t.id + ')">' + avatar(t.owner) + '<span class="g">' + e(t.task) + '<small>' + e(t.owner) + ', was due ' + e(fmtDate(t.current_due)) + '</small></span></button>'; }).join('') : none('Nothing is late.')) +
       (er.length ? sec('Jobs with nobody', er.length + ' jobs', er.map(function (x) { return '<div class="li"><span class="g">' + e(x.role) + '<small>' + x.items + (x.items === 1 ? ' checklist item' : ' checklist items') + ', nobody does it</small></span></div>'; }).join('')) : '') +
       sec('Not signed in yet', ns.length ? ns.length + ' people' : '', ns.length ? '<div class="li"><span class="g">Nobody is scored before their first sign-in.</span></div><details><summary class="li" style="cursor:pointer;list-style-position:inside;display:list-item">See the names</summary>' + ns.map(function (x) { return '<div class="li"><span class="g">' + e(x.name) + '<small>' + e(x.dept || 'No department') + '</small></span></div>'; }).join('') + '</details>' : none('Everyone has signed in.')) + '</div></div>';
+    $('view').innerHTML = h;
+    call('api_attendance', { p_day: null }).then(function (a) {
+      if (!$('attnow')) return; var c = function (k) { return a.rows.filter(function (r) { return attIs(r, k); }).length; }, nm = a.rows.filter(function (r) { return r.state === 'leave'; }).map(function (r) { return e(r.name); });
+      $('attnow').innerHTML = sec('Who is in today', '<button class="btn sec small" onclick="APP.attDay=null;APP.attF=null;go(\'att\')">See everyone</button>', '<div class="li"><span class="g"><b>' + c('in') + ' came, ' + nm.length + ' on leave, ' + c('absent') + ' not come, ' + c('late') + ' late</b><small>' + (nm.length ? 'On leave: ' + nm.join(', ') : 'Nobody is on leave.') + '</small></span></div>');
+    }).catch(function () {});
+  });
+};
+
+// ---------- who is in, on leave, late or not come (from HRMS) ----------
+var ATT = [['all', 'Everyone'], ['in', 'Came'], ['leave', 'On leave'], ['absent', 'Not come'], ['late', 'Late'], ['part', 'Half day or came on leave'], ['none', 'No thumb record']];
+function attIs(r, k) { return k === 'all' || (k === 'late' ? r.late : k === 'part' ? r.state !== 'leave' && !!(r.leave || r.perm) : r.state === k); }
+VIEWS.att = function () {
+  return call('api_attendance', { p_day: APP.attDay || null }).then(function (d) {
+    var n = {}; ATT.forEach(function (x) { n[x[0]] = d.rows.filter(function (r) { return attIs(r, x[0]); }).length; });
+    var f = APP.attF || 'all', now = d.day === d.today, soon = d.day > d.today, wait = d.rows.filter(function (r) { return r.leave && r.leave.status === 'pending' || r.perm && r.perm.status === 'pending'; }).length;
+    var step = function (k, t) { return '<button class="btn sec small" onclick="APP.attDay=\'' + addDays(d.day, k) + '\';go(\'att\')">' + t + '</button>'; };
+    var h = '<div class="ph"><p><b>' + e(fmtDate(d.day)) + (now ? ', today' : '') + (d.working ? '' : ', holiday') + '</b><br><span class="muted">' + (soon ? 'Leave asked for this day in HRMS.' : 'From HRMS thumb punches and leave' + (now && d.synced ? ', updated ' + hm12(new Date(d.synced).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' })) : '') + '.') + '</span></p><div class="row">' + step(-1, 'Day before') + (now ? '' : '<button class="btn sec small" onclick="APP.attDay=null;go(\'att\')">Today</button>') + step(1, 'Next day') + '</div></div>';
+    var kpi = function (k, t, note, cls) { return '<button class="kpi ' + cls + '" onclick="APP.attF=\'' + k + '\';go(\'att\')"><span class="k">' + t + '</span><b>' + n[k] + '</b><span class="s">' + note + '</span></button>'; };
+    h += '<div class="kpis">' + kpi('in', 'Came', 'of ' + d.rows.length + ' people', '') + kpi('leave', 'On leave', wait ? wait + ' requests not answered' : 'All answered', wait ? 'bad' : '') + kpi('absent', 'Not come', 'No punch and no leave', n.absent ? 'bad' : 'good') + kpi('late', 'Late', 'After the allowed time', n.late ? 'bad' : 'good') + '</div>';
+    h += '<div class="scope">' + ATT.map(function (x) { return '<button class="pill' + (x[0] === f ? ' on' : '') + '" onclick="APP.attF=\'' + x[0] + '\';go(\'att\')">' + x[1] + ' ' + n[x[0]] + '</button>'; }).join('') + '</div>';
+    var rank = { leave: 0, absent: 1, in: 2, later: 3, none: 4, off: 5 }, rows = d.rows.filter(function (r) { return attIs(r, f); }).sort(function (a, b) { return (rank[a.state] - rank[b.state]) || (b.late - a.late) || (a.dept < b.dept ? -1 : a.dept > b.dept ? 1 : a.name < b.name ? -1 : 1); });
+    var why = function (r) {
+      var c = [], l = r.leave, p = r.perm, ans = function (s) { return s === 'pending' ? ' <span class="chip c-gold">Not answered</span>' : ' <span class="chip c-green">Approved</span>'; };
+      if (l) c.push((l.half ? 'Half day' + (l.part ? ', ' + e(l.part) + ' half' : '') : l.from === l.to ? 'Leave, 1 day' : 'Leave, ' + e(fmtDate(l.from)) + ' to ' + e(fmtDate(l.to))) + ans(l.status));
+      if (p) c.push('Short leave' + (p['in'] && p.out ? ', ' + hm12(p['in']) + ' to ' + hm12(p.out) : p['in'] || p.out ? ', ' + hm12(p['in'] || p.out) : '') + ans(p.status));
+      return c.join('<br>');
+    };
+    var ST = { 'in': ['Came', 'c-green'], leave: ['On leave', 'c-gold'], absent: ['Not come', 'c-red'], later: [soon ? 'Expected' : 'Not yet due', ''], none: ['No thumb record', ''], off: ['Day off', ''] };
+    h += '<section class="sct"><div class="tbl cards"><table><thead><tr><th>Person</th><th>Status</th><th>Leave</th><th class="n">In</th><th class="n">Out</th><th class="n">Tasks due</th><th class="n">Open tasks</th></tr></thead><tbody>' + (rows.length ? rows.map(function (r) {
+      var s = ST[r.state], w = why(r);
+      return '<tr onclick="openCard(\'' + q1(r.name) + '\')"><td class="t"><b>' + e(r.name) + '</b><br><span class="muted">' + e([r.dept, r.role === r.dept ? '' : r.role].filter(Boolean).join(', ')) + '</span></td><td data-l="Status"><span class="chip ' + s[1] + '">' + s[0] + '</span>' + (r.late ? ' <span class="chip c-red">Late</span>' : '') + '</td><td data-l="Leave">' + (w || '<span class="zero">–</span>') + '</td><td class="n" data-l="In">' + (r['in'] ? hm12(r['in']) : '–') + '</td><td class="n" data-l="Out">' + (r.out ? hm12(r.out) : '–') + '</td><td class="n" data-l="Tasks due">' + (+r.due ? '<b style="color:var(--red)">' + r.due + '</b>' : n0(0)) + '</td><td class="n" data-l="Open tasks">' + n0(r.open) + '</td></tr>';
+    }).join('') : '<tr><td colspan="7" class="t">' + none('Nobody here.') + '</td></tr>') + '</tbody></table></div></section>';
     $('view').innerHTML = h;
   });
 };
