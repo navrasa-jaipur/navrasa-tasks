@@ -1177,11 +1177,22 @@ VIEWS.board = function () {
     if (b.all) h += '<div class="kpis"><div class="kpi"><span class="k">Whole team</span><b>' + pct(b.teamPct) + '</b><span class="s">All scored work</span></div><div class="kpi"><span class="k">People scored</span><b>' + rows.filter(function (r) { return r.score !== null; }).length + '</b><span class="s">After their first sign-in</span></div><div class="kpi"><span class="k">Red flags</span><b>' + rows.reduce(function (a, r) { return a + r.rf; }, 0) + '</b><span class="s">Not done or false done</span></div><div class="kpi"><span class="k">Most improved</span><b style="font-size:19px">' + (up.length ? e(up[0].person) : '–') + '</b><span class="s">' + (up.length ? '+' + up[0].change + ' points' : 'Needs two weeks') + '</span></div></div>';
     h += '<section class="sct"><div class="tbl cards"><table><thead><tr><th>Person</th><th style="width:26%">Score</th><th class="n">Tasks</th><th class="n">Checklists</th><th class="n">Last week</th><th class="n">Days present</th><th class="n">Days late</th><th class="n">Absent</th></tr></thead><tbody>' + (rows.length ? rows.map(function (r) {
       return '<tr onclick="openCard(\'' + q1(r.person) + '\')"><td class="t"><b>' + e(r.person) + '</b><br><span class="muted">' + e(r.role || r.dept || '') + '</span></td><td data-l="Score">' + scoreBar(r.score) + (r.low && r.score !== null ? '<span class="muted">Little work this week</span>' : '') + '</td><td class="n" data-l="Tasks">' + pct(r.task_pct) + '</td><td class="n" data-l="Checklists">' + pct(r.check_pct) + '</td><td class="n" data-l="Last week">' + pct(r.last) + '</td><td class="n" data-l="Days present">' + (r.present === null ? '–' : r.present) + '</td><td class="n" data-l="Days late">' + (r.late_days === null ? '–' : n0(r.late_days)) + '</td><td class="n" data-l="Absent">' + (r.absent === null ? '–' : n0(r.absent)) + '</td></tr>';
-    }).join('') : '<tr><td colspan="8" class="t">' + none('No scores for this week yet. They start the night after a person first signs in.') + '</td></tr>') + '</tbody></table></div></section>';
+    }).join('') : '<tr><td colspan="8" class="t">' + none('No scores for this week yet. They start the night after a person first signs in.') + '</td></tr>') + '</tbody></table></div></section><div id="heads"></div>';
     h += '<section class="card"><h2>How the score is made</h2>' + rules() + '<span class="muted">Tasks and checklists count half each. A High task counts 3 times, Medium 2, Low 1. Attendance comes from HRMS and is shown beside the score, not taken from it. Tasks the system makes from Gati are not scored yet.</span></section>';
     $('view').innerHTML = h;
+    if (isBig() || APP.me.access === 'HOD') drawHeads();
   });
 };
+// each head's team, for information only; the average shows once half the team has signed in
+function drawHeads() {
+  return call('api_heads', { p_week: APP.boardWeek || null }).then(function (d) {
+    var box = $('heads'); if (!box) return;
+    box.innerHTML = sec(isBig() ? 'Team of each head' : 'My team', 'For information, not scored', d.length ? '<div class="tbl cards"><table><thead><tr><th>Head</th><th style="width:30%">Team average</th><th class="n">Team</th><th class="n">Signed in</th><th class="n">Late tasks</th></tr></thead><tbody>' + d.map(function (x) {
+      var ok = +x.people && +x.signed * 2 >= +x.people && x.score !== null;
+      return '<tr onclick="openCard(\'' + q1(x.name) + '\')"><td class="t"><b>' + e(x.name) + '</b><br><span class="muted">' + e(x.dept || '') + '</span></td><td data-l="Team average">' + (ok ? scoreBar(+x.score) : '<span class="muted">' + (!+x.people ? 'No team in HRMS' : +x.signed * 2 < +x.people ? 'Shows when half the team has signed in' : 'Nothing scored yet') + '</span>') + '</td><td class="n" data-l="Team">' + x.people + '</td><td class="n" data-l="Signed in">' + n0(x.signed) + '</td><td class="n" data-l="Late tasks">' + n0(x.late) + '</td></tr>';
+    }).join('') + '</tbody></table></div>' : none('No heads yet.'));
+  }).catch(function (m) { if ($('heads')) $('heads').innerHTML = '<div class="err">' + e(m) + '</div>'; });
+}
 VIEWS.card = function () {
   return call('api_scorecard', { p_person: APP.cardFor || null, p_week: APP.cardWeek || null }).then(function (d) {
     var s = d.score || {}, sc = s.score === undefined ? null : s.score, a = d.att, w = d.work, own = d.name === APP.me.name; APP.cardFor = d.name;
