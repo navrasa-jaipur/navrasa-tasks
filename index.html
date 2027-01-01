@@ -1065,7 +1065,7 @@ function submitTask() {
 VIEWS.checks = function () {
   return call('api_queues').then(function (q) {
     return signLinks(q.qc.map(function (t) { return t.proof; }).concat(q.spot.map(function (c) { return c.proof; }))).then(function (sg) {
-      var h = '<div><span class="muted">Compare the proof with "Done means". Anything not checked within 24 working hours is approved automatically.</span></div>';
+      var h = '<div><span class="muted">Compare the proof with "Done means". Anything not checked within 24 working hours is approved automatically.</span></div>' + '<div id="marks"></div>';
       h += '<section class="list"><h2>Quality check (' + q.qc.length + ')</h2>' + (q.qc.length ? q.qc.map(function (t) {
         return '<div class="card"><div class="chips">' + prioChip(t.priority) + '<span class="chip ' + (t.deadline_result === 'On time' ? 'c-green' : 'c-red') + '">' + e(t.deadline_result || 'On time') + '</span><span class="chip">' + e(t.owner) + '</span><span class="chip c-gold">Auto-approves ' + e(fmtDate(t.auto_at)) + '</span></div>' +
           '<b>' + e(t.task) + '</b><span class="muted">Done means: ' + e(t.done_means) + '</span><div class="links">' + links(t.proof, sg) + '</div>' +
@@ -1082,7 +1082,7 @@ VIEWS.checks = function () {
         return '<div class="check"><div style="flex:1"><b>' + e(c.owner) + '</b> · ' + e(c.task) + '<div class="links">' + links(c.proof, sg) + '</div></div><button class="btn ok small" onclick="spot(' + c.id + ',true,this)">Pass</button><button class="btn bad small" onclick="spot(' + c.id + ',false,this)">Fail</button></div>';
       }).join('') + '</section>';
       if (q.redFlags.length) h += '<section class="list"><h2>Red Flags for Monday (' + q.redFlags.length + ')</h2><span class="muted">The owner says one new date. No reasons.</span>' + q.redFlags.map(rfCard).join('') + '</section>';
-      $('view').innerHTML = h;
+      $('view').innerHTML = h; drawMarks();
     });
   });
 };
@@ -1187,7 +1187,7 @@ VIEWS.card = function () {
     var s = d.score || {}, sc = s.score === undefined ? null : s.score, a = d.att, w = d.work, own = d.name === APP.me.name; APP.cardFor = d.name;
     var h = '<div class="ph"><div class="row" style="flex-wrap:nowrap">' + avatar(d.name, false, 52) + '<div><h1 style="font-size:26px">' + e(d.name) + '</h1><span class="muted">' + e([d.role, d.dept === d.role ? '' : d.dept].filter(Boolean).join(', ')) + '</span></div></div>' + weekBar(d.week, d.thisWeek, 'cardWeek', 'card') + '</div>';
     h += '<div class="kpis"><div class="kpi"><span class="k">Score, ' + e(weekName(d.week)) + '</span><b style="color:' + (sc === null ? 'inherit' : scoreCol(sc)) + '">' + pct(sc) + '</b><span class="s">' + (sc === null ? (d.since ? 'Nothing scored yet' : 'Starts at the first sign-in') : '0% is best') + '</span></div><div class="kpi"><span class="k">Tasks</span><b>' + pct(s.task_pct) + '</b><span class="s">Half of the score</span></div><div class="kpi"><span class="k">Checklists</span><b>' + pct(s.check_pct) + '</b><span class="s">Half of the score</span></div><div class="kpi"><span class="k">Attendance</span><b>' + (a ? a.present + (a.present === 1 ? ' day' : ' days') : '–') + '</b><span class="s">' + (a ? a.late + ' late, ' + a.absent + ' absent' : 'No thumb punches') + '</span></div></div>';
-    h += sec('Why this score', '', d.items.length ? d.items.map(function (i) { return '<div class="li"><span class="g">' + e(i.what || i.source) + '<small>' + e(({ 'Rev 1': 'Done late', 'Rev 2': 'Done late', 'Red Flag': 'Not done', 'False Done': 'Marked done but not done', Extension: 'New date was approved' })[i.reason] || i.reason) + ', ' + e(fmtDate(i.d)) + '</small></span><b class="num" style="color:' + (+i.miss ? 'var(--red)' : 'var(--green)') + '">' + (+i.miss ? '−' + Math.round(i.miss) : '0') + '</b></div>'; }).join('') : none('Nothing was scored in this week.'));
+    h += sec('Why this score', '', d.items.length ? d.items.map(function (i) { var k = i.ask, off = k && k.status === 'Removed'; return '<div class="li"><span class="g">' + e(i.what || i.source) + '<small>' + e(({ 'Rev 1': 'Done late', 'Rev 2': 'Done late', 'Red Flag': 'Not done', 'False Done': 'Marked done but not done', Extension: 'New date was approved' })[i.reason] || i.reason) + ', ' + e(fmtDate(i.d)) + (k ? '<br>' + (k.status === 'Pending' ? (own ? 'You asked: ' : 'Asked: ') + e(k.reason) + '. Waiting for an answer.' : (k.status === 'Removed' ? 'Mark removed by ' : 'Mark kept by ') + e(k.by) + ': ' + e(k.answer)) : '') + '</small></span>' + (+i.miss && i.can && !k ? '<button class="btn sec small" onclick="askMark(\'' + q1(i.ref) + '\',\'' + q1(i.what || i.source) + '\')">This is wrong</button>' : '') + '<b class="num" style="color:' + (+i.miss && !off ? 'var(--red)' : 'var(--green)') + '">' + (+i.miss && !off ? '−' + Math.round(i.miss) : '0') + '</b></div>'; }).join('') : none('Nothing was scored in this week.'));
     h += '<div class="two">' + sec('Open work', d.open.length ? d.open.length + ' tasks' : '', d.open.length ? d.open.slice(0, 12).map(function (t) { return '<div class="li"><span class="g">' + e(t.task) + '<small>Due ' + e(fmtDate(t.due)) + (t.scored ? '' : ', not scored') + '</small></span>' + (t.late ? '<span class="chip c-red">Late</span>' : '') + '</div>'; }).join('') : none('No open tasks.')) +
       '<div style="display:grid;gap:18px;min-width:0">' + (w ? sec('Entered in Gati', 'For information, not scored', WORK.filter(function (x) { return +w[x[0]]; }).map(function (x) { return '<div class="li"><span class="g">' + x[2] + '</span><b class="num">' + (+w[x[0]]).toLocaleString('en-IN') + '</b></div>'; }).join('') || none('Nothing this week.')) : '') +
       sec('Last 6 weeks', '', '<div style="padding:14px 16px"><div class="wk">' + d.weeks.map(function (x) { return '<div><span class="num">' + (x.score === null ? '–' : pct(x.score)) + '</span><i style="height:' + (x.score === null ? 3 : Math.max(3, Math.min(70, x.score * 1.1))) + 'px;background:' + scoreCol(x.score) + '"></i><span>' + e(weekName(x.week).split(' – ')[0]) + '</span></div>'; }).join('') + '</div></div>') + '</div></div>';
@@ -1196,6 +1196,21 @@ VIEWS.card = function () {
     $('ptitle').textContent = own ? 'My score' : 'Scorecard'; $('view').innerHTML = h; drawTracker();
   });
 };
+
+// ---------- question a minus mark; somebody else decides ----------
+function askMark(ref, what) {
+  sheet('<h2>Is this mark wrong?</h2><p style="margin:0">' + e(what) + '</p><label>What did you do, and where is it saved?<textarea id="mr" rows="3" maxlength="500" placeholder="I changed design NV-NK-JDU-000123 and saved it in Gati at 4 PM"></textarea></label><span class="muted">Your head or the office checks the record and answers. You can ask once for each mark.</span><div id="me"></div><div class="row"><button class="btn" id="mb">Send</button><button class="btn sec" onclick="closeSheet()">Cancel</button></div>');
+  $('mb').onclick = function () { var b = this; busy(b, true); call('api_mark_ask', { p_ref: ref, p_reason: $('mr').value.trim() }).then(function () { closeSheet(); toast('Sent for checking'); go('card'); }).catch(function (m) { busy(b, false); errBox('me', m); }); };
+}
+function drawMarks() {
+  return call('api_mark_queue').then(function (q) {
+    var box = $('marks'); if (!box) return;
+    box.innerHTML = sec('Marks people say are wrong', q.waiting.length ? q.waiting.length + ' waiting' : '', (q.waiting.length ? q.waiting.map(function (x) {
+      return '<div class="li" style="flex-wrap:wrap"><span class="g" style="min-width:240px"><b>' + e(x.person) + '</b><br>' + e(x.what || '') + '<small>' + e(x.why) + ', ' + e(fmtDate(x.d)) + ', minus ' + Math.round(x.miss) + '</small><br>' + e(x.reason) + '</span><input id="ma' + x.id + '" aria-label="What did you check?" placeholder="What did you check?" maxlength="500" style="flex:1;min-width:200px"><div class="row"><button class="btn ok small" onclick="markDecide(' + x.id + ',true,this)">Remove mark</button><button class="btn sec small" onclick="markDecide(' + x.id + ',false,this)">Keep mark</button></div></div>';
+    }).join('') : none('Nobody has asked.')) + (q.done.length ? '<details><summary class="li" style="cursor:pointer">Answered in the last 14 days: ' + q.done.length + '</summary>' + q.done.map(function (x) { return '<div class="li"><span class="g">' + e(x.person) + '<small>' + (x.status === 'Removed' ? 'Mark removed by ' : 'Mark kept by ') + e(x.decided_by) + ': ' + e(x.answer) + '</small></span></div>'; }).join('') + '</details>' : ''));
+  }).catch(function (m) { if ($('marks')) $('marks').innerHTML = '<div class="err">' + e(m) + '</div>'; });
+}
+function markDecide(id, rm, b) { busy(b, true); call('api_mark_decide', { p_id: id, p_remove: rm, p_answer: $('ma' + id).value.trim() }).then(function () { toast(rm ? 'Mark removed' : 'Mark kept'); drawMarks(); }).catch(function (m) { busy(b, false); toast(m); }); }
 
 // ---------- month tracker: fills itself from the ticks ----------
 var TMARK = { 'Done': ['✓', 'g', 'Done'], 'Done late': ['L', 'y', 'Done late'], 'NA': ['–', 'nt', 'Nothing to do'], 'Not done': ['✕', 'r', 'Not done'], 'False tick': ['✕', 'r', 'False tick'], 'Overdue': ['!', 'r', 'Late'], 'Open': ['', 'o', 'Open'] };
