@@ -817,7 +817,7 @@ VIEWS.day = function () {
         cls = dn ? 'ok' : miss ? 'bad' : (i.late || i.t <= now) ? 'warn' : '';
         st = na ? '<span class="chip">Nothing to do</span>' : dn ? '<span class="chip ' + (c.status === 'Done' ? 'c-green' : 'c-gold') + '">' + e(c.status) + '</span>' : miss ? '<span class="chip c-red">' + e(c.status) + '</span>' : '';
         act = dn || miss ? '' : c.byitself ? '<span class="chip c-gold">Automatic</span>' : '<button class="btn sec small" onclick="openTick(' + c.id + ')">Tick</button>';
-        tl += '<div class="ev ' + cls + '"><span class="when">' + (i.late ? 'Late' : hm12(i.t)) + '</span><span class="dot"></span><div class="what"><span>' + e(c.task) + '</span><span class="muted">' + (c.byitself && !dn && !miss ? e(c.prog || '') + ' so far. Closes by itself.' : c.auto && c.note ? e(c.note) : na ? e(c.note) : 'Checklist · ' + e(c.frequency) + (c.feed && c.feed.length ? ' · <b>' + c.feed.length + (c.feed.length === 1 ? ' purchase' : ' purchases') + ' in Gati</b>' : '')) + '</span></div>' + st + act + '</div>';
+        tl += '<div class="ev ' + cls + '"><span class="when">' + (i.late ? 'Late' : hm12(i.t)) + '</span><span class="dot"></span><div class="what"><span>' + e(c.task) + '</span><span class="muted">' + (c.byitself && !dn && !miss ? e(c.prog || '') + ' so far. Closes by itself.' : c.auto && c.note ? e(c.note) : na ? e(c.note) : (c.means ? 'Done when: ' + e(c.means) : 'Checklist · ' + e(c.frequency)) + (c.trial ? ' · Trial, not scored' : '') + (c.feed && c.feed.length ? ' · <b>' + c.feed.length + (c.feed.length === 1 ? ' purchase' : ' purchases') + ' in Gati</b>' : '')) + '</span></div>' + st + act + '</div>';
       } else {
         var k = i.k; APP.tasks[k.id] = k;
         cls = 'task-ev ' + ((i.late || i.t <= now) ? 'warn' : '');
@@ -826,6 +826,8 @@ VIEWS.day = function () {
     });
     if (!nowPut && items.length) tl += '<div class="now"><span>Now ' + hm12(now) + '</span></div>';
     h += '<section class="card"><h2>Today</h2>' + (items.length ? '<div class="timeline">' + tl + '</div>' : '<p class="empty">' + (!APP.working ? 'Today is a holiday, so there is no checklist.' : d.hasList ? 'Nothing for today.' : d.noDept ? 'HR is still filling your department. Your checklist starts after that.' : 'Your job has no daily checklist. Tasks given to you will appear here.') + '</p>') + '</section>';
+    var du = d.duties || [];
+    if (du.length) h += sec('When this happens', 'No fixed day', du.map(function (x) { return '<div class="li"><span class="g">' + e(x.task) + (x.means ? '<small>Done when: ' + e(x.means) + '</small>' : '') + '</span>' + (x.within ? '<span class="chip">' + e(x.within) + '</span>' : '') + '</div>'; }).join(''));
     var nx = d.next && d.next.items;
     if (nx && !pending.length) h += sec('Next working day', fmtDate(d.next.date), nx.map(function (x) { return '<div class="li"><span class="g">' + e(x.task) + '<small>' + e(x.frequency) + ' checklist</small></span><b class="num">' + hm12(x.time) + '</b></div>'; }).join(''));
     var qc = open.filter(function (t) { return t.status === 'QC pending'; });
@@ -847,7 +849,7 @@ function checkRow(c) {
 function openTick(id) {
   var c = APP.checks[id];
   var fd = c.feed || [];
-  sheet('<h2>' + e(c.task) + '</h2>' + (c.feed ? '<div class="sct"><header><h2>Purchases in Gati</h2><span class="muted">' + (fd.length ? fd.length + ' to check' : 'None since the last check') + '</span></header>' + fd.map(function (x) { return '<div class="li"><span class="g">' + e(x.party) + '<small>' + e(x.no) + ', ' + e(x.kind) + ', ' + e(fmtDate(String(x.at).slice(0, 10))) + '</small></span><b class="num">₹' + Math.round(+x.amount || 0).toLocaleString('en-IN') + '</b></div>'; }).join('') + '</div>' : '') +
+  sheet('<h2>' + e(c.task) + '</h2>' + (c.means ? '<p style="margin:0"><b>Done when:</b> ' + e(c.means) + '</p>' : '') + (c.trial ? '<span class="muted">This is on trial, so it is not scored yet.</span>' : '') + (c.feed ? '<div class="sct"><header><h2>Purchases in Gati</h2><span class="muted">' + (fd.length ? fd.length + ' to check' : 'None since the last check') + '</span></header>' + fd.map(function (x) { return '<div class="li"><span class="g">' + e(x.party) + '<small>' + e(x.no) + ', ' + e(x.kind) + ', ' + e(fmtDate(String(x.at).slice(0, 10))) + '</small></span><b class="num">₹' + Math.round(+x.amount || 0).toLocaleString('en-IN') + '</b></div>'; }).join('') + '</div>' : '') +
     mediaBox('tm', 'Proof: ' + (c.proof_type || 'photo, voice or file')) + '<label>Or a link<input id="tl" placeholder="https://"></label><div id="te"></div><div class="row"><button class="btn" id="tb">Mark done</button><button class="btn sec" onclick="closeSheet()">Cancel</button></div>' +
     (c.na && !fd.length ? '<div class="card"><label>Nothing to do for this? Write why<input id="nn" placeholder="No bill came today"></label><div><button class="btn sec" id="nb">Save as nothing to do</button></div><span class="muted">It does not count for or against your score.</span></div>' : ''));
   if ($('nb')) $('nb').onclick = function () { var b = this; busy(b, true); call('api_tick_na', { p_log: id, p_note: $('nn').value.trim() }).then(function () { closeSheet(); toast('Saved'); go('day'); }).catch(function (m) { busy(b, false); errBox('te', m); }); };
@@ -1231,7 +1233,7 @@ VIEWS.setup = function () {
       '<div class="row"><select id="sdep" style="width:auto" onchange="APP.setupDept=this.value||null;go(\'setup\')"><option value="">All departments</option>' + Object.keys(depts).sort().map(function (d) { return '<option' + (d === APP.setupDept ? ' selected' : '') + '>' + e(d) + '</option>'; }).join('') + '</select>' +
       '<button class="btn small" onclick="editCl()">Add item</button></div></div>';
     h += '<div class="tbl cards"><table><thead><tr><th>On</th><th>Item</th><th>Owner</th><th>How often</th><th>Due</th><th></th></tr></thead><tbody>' + rows.map(function (r) {
-      return '<tr><td data-l="Status">' + (r.active ? '<span class="chip c-green">On</span>' : '<span class="chip">Off</span>') + '</td><td class="t">' + e(r.task) + '<br><span class="muted">' + e(r.role || '') + ' · ' + (r.auto_rule ? 'closes by itself' : 'proof: ' + e(r.proof_type || '')) + '</span></td><td data-l="Owner">' + (r.owner ? e(r.owner) : '<span class="muted">No owner</span>') + '</td>' +
+      return '<tr><td data-l="Status">' + (r.active ? r.trial ? '<span class="chip c-gold">Trial</span>' : '<span class="chip c-green">On</span>' : '<span class="chip">Off</span>') + '</td><td class="t">' + e(r.task) + '<br><span class="muted">' + e(r.role || '') + ' · ' + (r.auto_rule ? 'closes by itself' : 'proof: ' + e(r.proof_type || '')) + '</span></td><td data-l="Owner">' + (r.owner ? e(r.owner) : '<span class="muted">No owner</span>') + '</td>' +
         '<td data-l="How often">' + e(r.frequency) + '</td><td class="num" data-l="Due">' + e((r.due_day ? r.due_day + (r.months ? ' (months ' + r.months + ')' : '') + ', ' : '') + String(r.due_time).slice(0, 5)) + '</td><td><button class="btn sec small" onclick="editCl(' + r.id + ')">Edit</button></td></tr>';
     }).join('') + '</tbody></table></div>';
     $('view').innerHTML = h;
@@ -1240,22 +1242,23 @@ VIEWS.setup = function () {
 function editCl(id) {
   var r = id ? APP.cl[id] : { frequency: 'Daily', due_time: '18:00:00', active: false, department: APP.setupDept || APP.me.department };
   var opt = function (list, v) { return list.map(function (x) { return '<option' + (x === v ? ' selected' : '') + '>' + e(x) + '</option>'; }).join(''); };
-  sheet('<h2>' + (id ? 'Edit checklist item' : 'New checklist item') + '</h2><label>Item<textarea id="ct" rows="2">' + e(r.task || '') + '</textarea></label>' +
+  sheet('<h2>' + (id ? 'Edit checklist item' : 'New checklist item') + '</h2><label>Item<textarea id="ct" rows="2">' + e(r.task || '') + '</textarea></label><label>Done when<input id="cw" value="' + e(r.done_means || '') + '"></label>' +
     '<div class="grid"><label>Owner<select id="co"><option value="">No owner yet</option>' + APP.users.map(function (u) { return '<option' + (u.name === r.owner ? ' selected' : '') + '>' + e(u.name) + '</option>'; }).join('') + '</select></label>' +
     '<label>Role<input id="cr" value="' + e(r.role || '') + '"></label></div>' +
-    '<div class="grid"><label>How often<select id="cf">' + opt(['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Yearly'], r.frequency) + '</select></label>' +
+    '<div class="grid"><label>How often<select id="cf">' + opt(['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Yearly', 'Each time'], r.frequency) + '</select></label>' +
     '<label>Due day<input id="cd" value="' + e(r.due_day || '') + '" placeholder="Weekly: Mon…Sat. Monthly: 1–31 or Last"></label>' +
     '<label>Months (quarterly / yearly)<input id="cm" value="' + e(r.months || '') + '" placeholder="e.g. 1,4,7,10"></label>' +
     '<label>Due time<input id="cti" type="time" value="' + e(String(r.due_time || '18:00').slice(0, 5)) + '"></label></div>' +
     '<div class="grid"><label>Proof<input id="cp" value="' + e(r.proof_type || '') + '" placeholder="Photo, File, Screenshot…"></label>' +
     '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="cl"' + (r.legal ? ' checked' : '') + '> Move earlier if the day is a holiday</label>' +
     '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="cn"' + (r.na_ok ? ' checked' : '') + '> Some days there is nothing to do</label>' +
+    '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="cq"' + (r.trial ? ' checked' : '') + '> On trial, not scored</label>' +
     '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="ca"' + (r.active ? ' checked' : '') + '> Switched on</label></div>' +
     '<div id="ce"></div><div class="row"><button class="btn" id="cs">Save</button><button class="btn sec" onclick="closeSheet()">Cancel</button></div>');
   $('cs').onclick = function () {
     var b = this; busy(b, true);
     call('api_checklist_save', { c: { id: id || '', task: $('ct').value.trim(), owner: $('co').value, role: $('cr').value.trim(), frequency: $('cf').value, due_day: $('cd').value.trim(),
-      months: $('cm').value.trim(), due_time: $('cti').value, proof_type: $('cp').value.trim(), legal: $('cl').checked, na_ok: $('cn').checked, active: $('ca').checked, department: r.department || '' } })
+      months: $('cm').value.trim(), due_time: $('cti').value, proof_type: $('cp').value.trim(), legal: $('cl').checked, na_ok: $('cn').checked, trial: $('cq').checked, done_means: $('cw').value.trim(), active: $('ca').checked, department: r.department || '' } })
       .then(function () { closeSheet(); toast('Saved'); go('setup'); }).catch(function (m) { busy(b, false); errBox('ce', m); });
   };
 }
