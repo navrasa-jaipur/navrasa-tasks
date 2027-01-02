@@ -538,19 +538,20 @@ function canPeople() { return APP.me.access === 'Admin' || APP.me.access === 'EA
 function canCreate() { var a = APP.me.access; return a === 'Admin' || a === 'EA' || a === 'HOD' || APP.isTeamLead; }
 function isBig() { var a = APP.me.access; return a === 'Admin' || a === 'EA' || a === 'PC'; }
 var SVG = {
-  att: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M15.500 11l2 2 4-4.500"/>', over: '<path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/>', day: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+  hr: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3M8 17h6"/>', att: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M15.500 11l2 2 4-4.500"/>', over: '<path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/>', day: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
   tasks: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.5-2M4 12l1 1 1.5-2M4 18l1 1 1.5-2"/>', kanban: '<path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z"/>', cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
   new: '<path d="M12 5v14M5 12h14"/>', clt: '<path d="M4 4h16v16H4zM8 12l3 3 5-6"/>', checks: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11l2 2 3-3.5"/>', board: '<path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/>',
   card: '<path d="M4 16a8 8 0 1 1 16 0M12 16l4-5M4 20h16"/>', work: '<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>', team: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.500 6 6M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3 2.800 3 5.500"/>', setup: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
   roles: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>', people: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.500-6.500 8-6.500s8 2.500 8 6.500"/>', hub: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>', out: '<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>', pin: '<path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/>'
 }, ICON = {}; Object.keys(SVG).forEach(function (k) { ICON[k] = '<svg viewBox="0 0 24 24" aria-hidden="true">' + SVG[k] + '</svg>'; });
-var TITLE = { att: 'Who is in', over: 'Overview', work: 'Department work', card: 'Scorecard', clt: 'Checklists today', day: 'My day', tasks: 'Tasks', kanban: 'Tasks', cal: 'Tasks', new: 'New task', checks: 'Checks', board: 'Scores', team: 'My team', setup: 'Checklist set-up', roles: 'Roles', people: 'People' };
+var TITLE = { hr: 'My HR', att: 'Who is in', over: 'Overview', work: 'Department work', card: 'Scorecard', clt: 'Checklists today', day: 'My day', tasks: 'Tasks', kanban: 'Tasks', cal: 'Tasks', new: 'New task', checks: 'Checks', board: 'Scores', team: 'My team', setup: 'Checklist set-up', roles: 'Roles', people: 'People' };
 function navList() {
   var a = APP.me.access, work = [['day', 'My day'], ['tasks', 'Tasks'], ['kanban', 'Board'], ['cal', 'Calendar']], manage = [], setup = [];
   if (isBig()) manage.push(['over', 'Overview'], ['att', 'Who is in'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
   else if (a === 'HOD') manage.push(['team', 'My team'], ['att', 'Who is in'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
   else if (APP.isTeamLead) manage.push(['team', 'My team'], ['att', 'Who is in'], ['board', 'Scores'], ['checks', 'Checks']);
   else work.push(['card', 'My score']);
+  if (empTok()) work.push(['hr', 'My HR']);
   if (isBig() || a === 'HOD' || APP.isTeamLead) setup.push(['setup', 'Checklist set-up']);
   if (canPeople()) setup.push(['roles', 'Roles'], ['people', 'People']);
   return { work: work, manage: manage, setup: setup };
@@ -1138,6 +1139,49 @@ VIEWS.over = function () {
       if (!$('attnow')) return; var c = function (k) { return a.rows.filter(function (r) { return attIs(r, k); }).length; }, nm = a.rows.filter(function (r) { return r.state === 'leave'; }).map(function (r) { return e(r.name); });
       $('attnow').innerHTML = sec('Who is in today', '<button class="btn sec small" onclick="APP.attDay=null;APP.attF=null;go(\'att\')">See everyone</button>', '<div class="li"><span class="g"><b>' + c('in') + ' came, ' + nm.length + ' on leave, ' + c('absent') + ' not come, ' + c('late') + ' late</b><small>' + (nm.length ? 'On leave: ' + nm.join(', ') : 'Nobody is on leave.') + '</small></span></div>');
     }).catch(function () {});
+  });
+};
+
+// ---------- my own HRMS record: punches, leave and requests, read with the person's own sign-in ----------
+var HRMS_ME = 'https://hrms.thenavrasa.com/me';
+function hrDays(m, today) {
+  var out = [], by = {}; (m.days || []).forEach(function (d) { by[d.date] = d; });
+  for (var n = +today.slice(8, 10); n >= 1; n--) {
+    var date = m.month + '-' + ('0' + n).slice(-2), d = by[date];
+    var rq = (m.requests || []).filter(function (q) { return String(q.from).slice(0, 10) <= date && String(q.to).slice(0, 10) >= date; });
+    var fix = rq.filter(function (q) { return (q.kind === 'regularize' || q.kind === 'misspunch') && q.status === 'approved'; })[0];
+    var i = (fix && fix['in']) || (d && d['in']) || '', one = !!d && (d.punches < 2 || d['in'] === d.out), o = (fix && fix.out) || (one ? '' : d && d.out) || '';
+    var hol = (m.holidays || []).filter(function (x) { return x && x.date === date; })[0], sun = new Date(date + 'T00:00:00Z').getUTCDay() === 0;
+    var k = i && o ? 'work' : i || o ? (date === today ? 'now' : 'one') : rq.some(function (q) { return q.kind === 'leave' && q.status === 'approved'; }) ? 'leave' : sun ? 'sunday' : hol ? 'holiday' : m.exempt ? 'free' : date === today ? 'today' : 'none';
+    out.push({ date: date, kind: k, 'in': i, out: o, name: hol ? hol.name : '', min: i && o ? Math.max(0, (+o.slice(0, 2) * 60 + +o.slice(3, 5)) - (+i.slice(0, 2) * 60 + +i.slice(3, 5))) : null, asked: rq.some(function (q) { return q.status === 'pending'; }) });
+  }
+  return out;
+}
+VIEWS.hr = function () {
+  var tok = empTok(), today = APP.today;
+  var ask = function (fn, a) { return sb.rpc(fn, Object.assign({ p_token: tok }, a || {})).then(function (x) { if (x.error) throw (/signed_out/.test(x.error.message) ? 'Please sign in again.' : x.error.message); return x.data; }); };
+  return Promise.all([ask('hrms_emp_me'), ask('hrms_emp_attendance', { p_month: today.slice(0, 7) })]).then(function (x) {
+    var me = x[0], m = x[1], days = hrDays(m, today), d0 = days[0] || {}, rq = me.requests || [], wait = rq.filter(function (q) { return q.status === 'pending'; }).length;
+    var nx = (m.holidays || []).filter(function (q) { return q && q.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
+    var DK = { work: ['Worked', ''], now: ['At work', 'c-green'], one: ['One punch only', 'c-red'], none: ['No punch', 'c-red'], leave: ['On leave', 'c-gold'], sunday: ['Sunday', ''], holiday: ['Holiday', ''], free: ['No thumb punch needed', ''], today: ['No punch yet', ''] };
+    var RS = { pending: ['Waiting', 'c-gold'], approved: ['Approved', 'c-green'], rejected: ['Not approved', 'c-red'], cancelled: ['Cancelled', ''] };
+    var kind = function (q) { return q.kind === 'leave' ? (q.leave_type === 'CL' ? 'Casual leave' : q.leave_type === 'CO' ? 'Comp off' : 'Leave without pay') + (q.half_day ? ', half day' : '') : q.kind === 'permission' ? 'Short leave' : 'Punch correction'; };
+    var open = function (t) { return '<a class="btn sec" href="' + HRMS_ME + '" target="_blank" rel="noopener">' + t + '</a>'; };
+    var h = '<div class="ph"><p><b>' + e(me.name) + ', ' + e(me.code) + '</b><br><span class="muted">' + e([me.designation, me.dept].filter(Boolean).join(', ')) + (me.manager ? '. Reports to ' + e(me.manager.name) : '') + '</span></p></div>';
+    h += '<div class="kpis"><div class="kpi"><span class="k">Today</span><b>' + (d0['in'] ? hm12(d0['in']) : '–') + '</b><span class="s">' + (d0['in'] ? 'In' + (d0.out ? ', out ' + hm12(d0.out) : ', still at work') : DK[d0.kind || 'today'][0]) + '</span></div>' +
+      '<div class="kpi"><span class="k">Leave balance</span><b>' + (me.leave ? +me.leave.balance : '–') + '</b><span class="s">Casual leave days</span></div>' +
+      '<div class="kpi ' + (wait ? 'bad' : '') + '"><span class="k">My requests</span><b>' + wait + '</b><span class="s">' + (wait ? 'Waiting for an answer' : 'Nothing waiting') + '</span></div>' +
+      '<div class="kpi"><span class="k">Next holiday</span><b style="font-size:19px">' + (nx ? e(fmtDate(nx.date)) : '–') + '</b><span class="s">' + (nx ? e(nx.name) : 'None listed') + '</span></div></div>';
+    h += sec('Ask HR', 'Opens the HRMS staff app', '<div class="li" style="flex-wrap:wrap"><span class="g">Leave, punch correction, salary slip and your details are in the HRMS staff app.<small>Sign in there with the same employee code and PIN.</small></span><div class="row">' + open('Ask for leave') + open('Salary slip') + open('My details') + '</div></div>');
+    h += '<div class="two">' + sec('My days this month', 'Thumb punches as the machine has them', days.length ? days.map(function (d) {
+      var k = DK[d.kind];
+      return '<div class="li"><span class="g">' + e(fmtDate(d.date)) + '<small>' + e(d.kind === 'holiday' ? d.name : k[0]) + (d.min !== null ? ' ' + Math.floor(d.min / 60) + ' h ' + (d.min % 60) + ' min' : '') + (d.asked ? '. Request waiting' : '') + '</small></span>' + (d['in'] || d.out ? '<b class="num">' + (d['in'] ? hm12(d['in']) : '–') + ' to ' + (d.out ? hm12(d.out) : '–') + '</b>' : k[1] ? '<span class="chip ' + k[1] + '">' + k[0] + '</span>' : '') + '</div>';
+    }).join('') : none('No days yet.')) +
+      sec('My requests', rq.length ? 'Newest first' : '', rq.length ? rq.slice(0, 15).map(function (q) {
+        var st = RS[q.status] || [q.status, ''];
+        return '<div class="li"><span class="g">' + e(kind(q)) + '<small>' + e(fmtDate(q.from_date)) + (q.to_date !== q.from_date ? ' to ' + e(fmtDate(q.to_date)) : '') + (q.note && q.status !== 'pending' && q.decided_by ? '. ' + e(q.decided_by) + ': ' + e(q.note) : '') + '</small></span><span class="chip ' + st[1] + '">' + e(st[0]) + '</span></div>';
+      }).join('') : none('You have not asked for anything yet.')) + '</div>';
+    $('view').innerHTML = h;
   });
 };
 
