@@ -247,7 +247,7 @@ button.kpi{cursor:pointer}button.kpi:hover{border-color:#A8834F}
 .li .g{flex:1;min-width:0;overflow-wrap:anywhere}.li .g small{display:block;color:var(--muted);font-size:13px}
 .tbl table{min-width:0}th{letter-spacing:0;text-transform:none;font-size:13px;white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-tr[onclick]{cursor:pointer}@media(hover:hover) and (min-width:701px){tr[onclick]:hover td{background:#FBF6EF}}
+#wl .chip{white-space:nowrap;display:inline-block}tr[onclick]{cursor:pointer}@media(hover:hover) and (min-width:701px){tr[onclick]:hover td{background:#FBF6EF}}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.tl-row .pr{font-size:13px;white-space:nowrap}
 @media(min-width:900px){#hNew{display:none}}
 td .barw{min-width:90px}
@@ -538,17 +538,17 @@ function canPeople() { return APP.me.access === 'Admin' || APP.me.access === 'EA
 function canCreate() { var a = APP.me.access; return a === 'Admin' || a === 'EA' || a === 'HOD' || APP.isTeamLead; }
 function isBig() { var a = APP.me.access; return a === 'Admin' || a === 'EA' || a === 'PC'; }
 var SVG = {
-  hr: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3M8 17h6"/>', att: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M15.500 11l2 2 4-4.500"/>', over: '<path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/>', day: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
+  where: '<path d="M12 21c-4-4.500-6.500-7.500-6.500-11a6.500 6.500 0 0 1 13 0c0 3.500-2.500 6.500-6.500 11z"/><circle cx="12" cy="10" r="2.5"/>', hr: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3M8 17h6"/>', att: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M15.500 11l2 2 4-4.500"/>', over: '<path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/>', day: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>',
   tasks: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.5-2M4 12l1 1 1.5-2M4 18l1 1 1.5-2"/>', kanban: '<path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z"/>', cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
   new: '<path d="M12 5v14M5 12h14"/>', clt: '<path d="M4 4h16v16H4zM8 12l3 3 5-6"/>', checks: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11l2 2 3-3.5"/>', board: '<path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/>',
   card: '<path d="M4 16a8 8 0 1 1 16 0M12 16l4-5M4 20h16"/>', work: '<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>', team: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.500 6 6M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3 2.800 3 5.500"/>', setup: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
   roles: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>', people: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.500-6.500 8-6.500s8 2.500 8 6.500"/>', hub: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>', out: '<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>', pin: '<path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/>'
 }, ICON = {}; Object.keys(SVG).forEach(function (k) { ICON[k] = '<svg viewBox="0 0 24 24" aria-hidden="true">' + SVG[k] + '</svg>'; });
-var TITLE = { hr: 'My HR', att: 'Who is in', over: 'Overview', work: 'Department work', card: 'Scorecard', clt: 'Checklists today', day: 'My day', tasks: 'Tasks', kanban: 'Tasks', cal: 'Tasks', new: 'New task', checks: 'Checks', board: 'Scores', team: 'My team', setup: 'Checklist set-up', roles: 'Roles', people: 'People' };
+var TITLE = { where: 'What is where', hr: 'My HR', att: 'Who is in', over: 'Overview', work: 'Department work', card: 'Scorecard', clt: 'Checklists today', day: 'My day', tasks: 'Tasks', kanban: 'Tasks', cal: 'Tasks', new: 'New task', checks: 'Checks', board: 'Scores', team: 'My team', setup: 'Checklist set-up', roles: 'Roles', people: 'People' };
 function navList() {
   var a = APP.me.access, work = [['day', 'My day'], ['tasks', 'Tasks'], ['kanban', 'Board'], ['cal', 'Calendar']], manage = [], setup = [];
-  if (isBig()) manage.push(['over', 'Overview'], ['att', 'Who is in'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
-  else if (a === 'HOD') manage.push(['team', 'My team'], ['att', 'Who is in'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
+  if (isBig()) manage.push(['over', 'Overview'], ['att', 'Who is in'], ['where', 'What is where'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
+  else if (a === 'HOD') manage.push(['team', 'My team'], ['att', 'Who is in'], ['where', 'What is where'], ['board', 'Scores'], ['work', 'Department work'], ['clt', 'Checklists today'], ['checks', 'Checks']);
   else if (APP.isTeamLead) manage.push(['team', 'My team'], ['att', 'Who is in'], ['board', 'Scores'], ['checks', 'Checks']);
   else work.push(['card', 'My score']);
   if (empTok()) work.push(['hr', 'My HR']);
@@ -1141,6 +1141,49 @@ VIEWS.over = function () {
     }).catch(function () {});
   });
 };
+
+// ---------- what is where: every open bag and order, read from Gati ----------
+var WF = [['all', 'All orders'], ['late', 'Past date'], ['week', 'Due in 7 days'], ['ok', 'Due later'], ['nodate', 'Date not set']];
+function whereIs(o, k) { return k === 'all' || (k === 'nodate' ? o.nodate : o.nodate ? false : k === 'late' ? o.late > 0 : k === 'week' ? o.late <= 0 && o.late >= -7 : o.late < -7); }
+function lateChip(o) { return o.nodate ? '<span class="chip">Date not set</span>' : o.late > 0 ? '<span class="chip c-red">' + o.late + (o.late === 1 ? ' day late' : ' days late') + '</span>' : o.late === 0 ? '<span class="chip c-gold">Due today</span>' : '<span class="chip c-green">' + (-o.late) + (o.late === -1 ? ' day left' : ' days left') + '</span>'; }
+function given(n, of) { return +n === +of ? '<span class="chip c-green">All issued</span>' : !+n ? '<span class="chip">Not issued</span>' : '<span class="chip c-gold">' + n + ' of ' + of + ' bags</span>'; }
+VIEWS.where = function () {
+  return call('api_where').then(function (d) {
+    APP.where = d; var nd = d.list.filter(function (o) { return o.nodate; }).length, lt = d.list.filter(function (o) { return whereIs(o, 'late'); }).length;
+    var kpi = function (t, v, note, cls) { return '<div class="kpi ' + (cls || '') + '"><span class="k">' + t + '</span><b>' + (+v).toLocaleString('en-IN') + '</b><span class="s">' + note + '</span></div>'; };
+    var h = '<div class="ph"><p><b>' + e(fmtDate(d.today)) + '</b><br><span class="muted">Read from Gati at ' + hm12(new Date(d.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' })) + '. Press a department or an order to see its bags.</span></p><button class="btn sec small" onclick="whereFile()">Download for Excel</button></div>';
+    h += '<div class="kpis">' + kpi('Open orders', d.orders, (+d.bags).toLocaleString('en-IN') + ' bags, ' + (+d.pcs).toLocaleString('en-IN') + ' pieces') + kpi('Past delivery date', lt, 'orders' + (nd ? ', and ' + nd + ' with no real date' : ''), lt ? 'bad' : 'good') + kpi('Bags past date', d.lateBags, 'of ' + (+d.bags).toLocaleString('en-IN') + ' bags', +d.lateBags ? 'bad' : 'good') + kpi('Waiting too long', d.slow, 'bags over the stage day limit', +d.slow ? 'bad' : 'good') + '</div>';
+    h += sec('Departments', d.depts.length + ' with work', '<div class="tbl cards"><table><thead><tr><th>Department</th><th class="n">Bags</th><th class="n">Pieces</th><th class="n">Orders</th><th class="n">Past date</th><th class="n">Day limit</th><th class="n">Over limit</th><th class="n">Oldest</th></tr></thead><tbody>' + d.depts.map(function (x) {
+      return '<tr onclick="whereBags(\'' + q1(x.dept) + '\',null,\'' + q1(x.name) + '\')"><td class="t"><b>' + e(x.name) + '</b><br><span class="muted">' + e(x.floor) + '</span></td><td class="n" data-l="Bags"><b>' + x.bags + '</b></td><td class="n" data-l="Pieces">' + (+x.pcs) + '</td><td class="n" data-l="Orders">' + x.orders + '</td><td class="n" data-l="Past date">' + n0(x.late) + '</td><td class="n" data-l="Day limit">' + (x.lim === null ? '–' : x.lim) + '</td><td class="n" data-l="Over limit">' + (+x.slow ? '<b style="color:var(--red)">' + x.slow + '</b>' : x.lim === null ? '–' : n0(0)) + '</td><td class="n" data-l="Oldest">' + x.oldest + (+x.oldest === 1 ? ' day' : ' days') + '</td></tr>';
+    }).join('') + '</tbody></table></div>');
+    h += sec('Orders', 'Earliest delivery date first', '<div style="padding:12px 16px;display:grid;gap:10px"><input id="wq" aria-label="Find an order" placeholder="Find an order number' + (d.names ? ' or client' : '') + '" value="' + e(APP.whereQ || '') + '" oninput="APP.whereQ=this.value;APP.whereN=40;whereList()"><div class="scope" id="wf"></div></div><div id="wl"></div>');
+    $('view').innerHTML = h; whereList();
+  });
+};
+function whereList() {
+  var d = APP.where, f = APP.whereF || 'late', q = (APP.whereQ || '').trim().toLowerCase(), n = APP.whereN || 40;
+  $('wf').innerHTML = WF.map(function (x) { return '<button class="pill' + (x[0] === f ? ' on' : '') + '" onclick="APP.whereF=\'' + x[0] + '\';APP.whereN=40;whereList()">' + x[1] + ' ' + d.list.filter(function (o) { return whereIs(o, x[0]); }).length + '</button>'; }).join('');
+  var l = d.list.filter(function (o) { return whereIs(o, f) && (!q || (o.ord + ' ' + (o.customer || '')).toLowerCase().indexOf(q) > -1); });
+  $('wl').innerHTML = l.length ? '<div class="tbl cards"><table><thead><tr><th>Order</th><th>Delivery date</th><th>Where it is now</th><th>Metal</th><th>Stones</th><th>Why it is late</th></tr></thead><tbody>' + l.slice(0, n).map(function (o) {
+    return '<tr onclick="whereBags(null,\'' + q1(o.ord) + '\',\'' + q1(o.ord) + '\')"><td class="t"><b>' + e(o.ord) + '</b><br><span class="muted">' + e([o.customer, o.kind].filter(Boolean).join(', ')) + ', ' + o.bags + (+o.bags === 1 ? ' bag' : ' bags') + '</span></td><td data-l="Delivery date"><span>' + (o.nodate ? '' : e(fmtDate(o.due)) + ' ') + lateChip(o) + '</span></td><td data-l="Where it is now"><span>' + o.at.map(function (a) { return e(a[0]) + (+o.bags > 1 ? ' ' + a[1] : ''); }).join(', ') + '</span></td><td data-l="Metal">' + given(o.metal, o.bags) + '</td><td data-l="Stones">' + given(o.stones, o.bags) + '</td><td data-l="Why it is late"><span>' + (o.reason ? e(o.reason) : '–') + '</span></td></tr>';
+  }).join('') + '</tbody></table></div>' + (l.length > n ? '<div style="padding:12px 16px"><button class="btn sec" onclick="APP.whereN=' + (n + 60) + ';whereList()">Show more (' + (l.length - n) + ' left)</button></div>' : '') : none('No orders here.');
+}
+function whereBags(dept, ord, name) {
+  sheet('<h2>' + e(name) + '</h2><p class="muted">Reading from Gati</p>');
+  call('api_where_bags', { p_dept: dept, p_order: ord }).then(function (b) {
+    var day = function (v) { return v ? 'issued ' + fmtDate(v) : 'not issued'; };
+    sheet('<h2>' + e(name) + '</h2><span class="muted">' + b.length + (b.length === 1 ? ' bag' : ' bags') + ', longest waiting first' + (b.length > 150 ? '. Showing 150; the Excel file has every order' : '') + '</span><div class="sct">' + b.slice(0, 150).map(function (x) {
+      return '<div class="li"><span class="g"><b>' + e(x.bag) + '</b> ' + e(x.style || '') + '<small>' + e((ord ? x.dept : x.ord) || '') + ', ' + x.days + (x.days === 1 ? ' day' : ' days') + ' here. Metal ' + day(x.metal) + ', stones ' + day(x.stones) + '.' + (x.reason ? ' ' + e(x.reason) + '.' : '') + '</small></span>' + (x.late > 0 ? '<span class="chip c-red">' + x.late + ' late</span>' : '') + '</div>';
+    }).join('') + '</div><div class="row"><button class="btn sec" onclick="closeSheet()">Close</button></div>');
+  }).catch(function (m) { sheet('<h2>' + e(name) + '</h2><div class="err">' + e(m) + '</div><div class="row"><button class="btn sec" onclick="closeSheet()">Close</button></div>'); });
+}
+function whereFile() {
+  var d = APP.where, q = function (v) { v = String(v === null || v === undefined ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  var o = [['Department', 'Floor', 'Bags', 'Pieces', 'Orders', 'Bags past date', 'Day limit', 'Bags over limit', 'Oldest (days)']].concat(d.depts.map(function (x) { return [x.name, x.floor, x.bags, +x.pcs, x.orders, x.late, x.lim, x.slow, x.oldest]; }));
+  o.push([], ['Order', 'Client', 'Type', 'Order date', 'Delivery date', 'Days late', 'Bags', 'Pieces', 'Where it is now', 'Bags with metal issued', 'Bags with stones issued', 'Why it is late']);
+  d.list.forEach(function (x) { o.push([x.ord, x.customer, x.kind, x.ord_date, x.nodate ? 'Not set' : x.due, x.nodate ? '' : Math.max(0, x.late), x.bags, +x.pcs, x.at.map(function (a) { return a[0] + ' ' + a[1]; }).join('; '), x.metal, x.stones, x.reason]); });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + o.map(function (r) { return r.map(q).join(','); }).join('\r\n')], { type: 'text/csv' })); a.download = 'What-is-where-' + d.today + '.csv'; a.click();
+}
 
 // ---------- my own HRMS record: punches, leave and requests, read with the person's own sign-in ----------
 var HRMS_ME = 'https://hrms.thenavrasa.com/me';
